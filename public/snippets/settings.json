@@ -1,0 +1,9 @@
+{
+  "app": "inventory",
+  "environment": "test",
+  "features": {
+    "darkMode": true,
+    "maxItems": 50
+  },
+  "owners": ["platform", "security"]
+}

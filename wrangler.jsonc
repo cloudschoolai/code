@@ -1,0 +1,21 @@
+// Cloudflare Workers configuration for code.cloudschool.ai
+// Static site only: Workers Static Assets, no Worker script, no bindings.
+// Requests to static assets are free and unlimited, so this fits the Workers Free plan.
+// Docs: https://developers.cloudflare.com/workers/static-assets/
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "code-cloudschoolai",
+  "compatibility_date": "2026-12-21",
+  "assets": {
+    "directory": "./public",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+
+  // Optional: let `wrangler deploy` attach the custom domain for you.
+  // Only uncomment if the cloudschool.ai zone is in the same Cloudflare account.
+  // Otherwise add the custom domain in the dashboard: Worker > Settings > Domains & Routes.
+  // ,"routes": [
+  //   { "pattern": "code.cloudschool.ai", "custom_domain": true }
+  // ]
+}

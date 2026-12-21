@@ -1,0 +1,25 @@
+<!-- {"title": "How code is written", "summary": "Text editors, IDEs, AI-first editors and terminal agents: what each one is for and how to choose.", "minutes": 4} -->
+<p>Source code is plain text. You could write all of it in Notepad. Tools exist because they catch mistakes while you type, find your way through thousands of files, and now draft and change code for you.</p>
+<h2 id="kinds">Four kinds of tools</h2>
+<table>
+<tr><th>Kind</th><th>Examples</th><th>Good for</th></tr>
+<tr><td>Text editors</td><td>Vim, Nano, Notepad++</td><td>A quick change, often on a server over SSH</td></tr>
+<tr><td>Code editors and IDEs</td><td>Visual Studio Code, Visual Studio, JetBrains IDEs</td><td>Daily development: completion, debugging, tests and Git in one window</td></tr>
+<tr><td>AI-first editors</td><td>Grok Build (formerly Cursor), Devin Desktop (formerly Windsurf)</td><td>Working with agents that change several files at once</td></tr>
+<tr><td>Terminal agents</td><td>Claude Code, GitHub Copilot CLI, Grok Build CLI, OpenAI Codex CLI</td><td>Handing over a whole task: read the code, edit, run the tests, commit</td></tr>
+</table>
+<div class="callout"><p><strong>Names change quickly.</strong> In 2026 Windsurf became Devin Desktop and Cursor became Grok Build. Older tutorials still use the first names.</p></div>
+<h2 id="inside">What a good editor does for you</h2>
+<ul>
+<li><strong>Syntax highlighting</strong> colours the parts of the language, so a missing quote stands out.</li>
+<li><strong>Completion and navigation</strong> come from a language server, a background program that understands your code. The Language Server Protocol lets one server work in many editors.</li>
+<li><strong>Linters and formatters</strong> flag risky patterns and keep one style across the team.</li>
+<li><strong>The debugger</strong> pauses a running program so you can look at its values.</li>
+</ul>
+<h2 id="start">Where to start</h2>
+<ol>
+<li>Install <a href="https://code.visualstudio.com/" rel="noopener">Visual Studio Code</a>. It is free and handles every language on this site.</li>
+<li>Add the extension for your language, for example Python, PowerShell or Bicep.</li>
+<li>Download one <a href="/#languages">snippet</a>, run it, then change one thing.</li>
+<li>Add an AI assistant once you can read the code it writes.</li>
+</ol>

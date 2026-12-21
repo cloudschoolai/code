@@ -1,0 +1,31 @@
+<!-- {"title": "Code review with Git and GitHub", "summary": "How teams moved from printed listings to pull requests, and how to review code when an AI wrote part of it.", "minutes": 5} -->
+<p>A second pair of eyes finds problems the author cannot see. Source control makes that possible, because it records who changed what, when and why.</p>
+<h2 id="evolution">How review evolved</h2>
+<table>
+<tr><th>Period</th><th>Source control</th><th>Review</th></tr>
+<tr><td>1970s and 1980s</td><td>SCCS and RCS, one file at a time</td><td>Formal inspections: people in a room with printed listings</td></tr>
+<tr><td>1990s and 2000s</td><td>CVS and Subversion, one central server</td><td>Patches sent to mailing lists, or no review at all</td></tr>
+<tr><td>From 2005</td><td>Git: every developer has the full history</td><td>Branches are cheap, so each change can be reviewed on its own</td></tr>
+<tr><td>From 2008</td><td>GitHub, later GitLab and Azure DevOps</td><td>Pull requests: comments on the exact line, with test results next to them</td></tr>
+<tr><td>From 2025</td><td>The same Git</td><td>AI reviews first, AI agents open pull requests, and people decide</td></tr>
+</table>
+<h2 id="flow">The pull request flow</h2>
+<pre><code>git switch -c fix-login-message      # 1. work on a branch
+git add login.py
+git commit -m "Explain why the login failed"
+git push -u origin fix-login-message # 2. share it
+# 3. open a pull request on GitHub
+# 4. automatic checks run, reviewers comment, you push fixes
+# 5. merge, then delete the branch</code></pre>
+<p>Protect the main branch so that nothing is merged without passing checks and at least one approval.</p>
+<h2 id="ai">When an AI wrote or reviewed the code</h2>
+<p>Copilot code review became generally available in April 2025, and other assistants, Claude Code included, can review a pull request as well. They are quick and patient, and good at spotting missed edge cases. They do not know your business, and they can be confidently wrong. Use them as the first reviewer, not the last.</p>
+<ul class="checklist">
+<li>Keep changes small. Agents can write more than anyone can review.</li>
+<li>Check that the change does what was asked, and nothing extra.</li>
+<li>Read the tests as carefully as the code. A test can be written to pass.</li>
+<li>Verify that every new package exists and is the one you meant.</li>
+<li>Look for secrets, and for user input that is trusted too early.</li>
+<li>A named person approves, and that person can explain the change.</li>
+</ul>
+<p>Continue with <a href="https://dev.cloudschool.ai/academy/">code quality assurance and secure by design</a> on dev.cloudschool.ai.</p>

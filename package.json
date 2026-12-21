@@ -1,0 +1,14 @@
+{
+  "name": "code-cloudschoolai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CloudSchool Code (code.cloudschool.ai). Static site on Cloudflare Workers.",
+  "scripts": {
+    "build": "python3 scripts/build.py",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.171.0"
+  }
+}

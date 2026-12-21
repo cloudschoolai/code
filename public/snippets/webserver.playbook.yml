@@ -1,0 +1,15 @@
+# Run: ansible-playbook -i inventory.ini webserver.playbook.yml
+- name: Keep a small web server in the wanted state
+  hosts: web
+  become: true
+  tasks:
+    - name: Nginx is installed
+      ansible.builtin.package:
+        name: nginx
+        state: present
+
+    - name: Nginx is running and starts at boot
+      ansible.builtin.service:
+        name: nginx
+        state: started
+        enabled: true

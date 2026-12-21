@@ -1,0 +1,9 @@
+# The same data as settings.json. YAML allows comments, JSON does not.
+app: inventory
+environment: test
+features:
+  darkMode: true
+  maxItems: 50
+owners:
+  - platform
+  - security

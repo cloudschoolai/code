@@ -1,0 +1,58 @@
+{
+  "id": "code",
+  "domain": "code.cloudschool.ai",
+  "name": "CloudSchool Code",
+  "topic": "Code",
+  "title": "Code: languages, snippets and how software is built | CloudSchool.ai",
+  "description": "A short, practical guide to code: markup, scripting, imperative and declarative languages with small snippets to download, how code is written and built, its history, and how AI assistants and Git changed code review.",
+  "course_name": "Code Academy: how code is written, built and reviewed",
+  "academy_title": "How code is written, built and reviewed",
+  "academy_intro": "Four short lessons: the editors people write code in, how source code becomes a running program, how languages evolved from punched cards to AI assistants, and how teams review changes with Git and GitHub.",
+  "checked": "21 December 2026",
+  "keywords": ["programming languages", "code snippets", "Markdown", "PowerShell", "Bash", "Python", "C#", "Q#", "JavaScript", "Ansible", "JSON", "YAML", "Bicep", "ARM templates", "Terraform", "compilers", "interpreters", "assemblers", "Git", "GitHub", "code review", "GitHub Copilot", "Claude Code"],
+  "parent": {"name": "CloudSchool sitemap", "short": "Sitemap", "url": "https://sitemap.cloudschool.ai/"},
+  "nav": [["Home", "/"], ["Markup", "/markup/"], ["Scripting", "/scripting/"], ["Imperative", "/imperative/"], ["Declarative", "/declarative/"], ["Academy", "/academy/"]],
+  "categories": [
+    {
+      "slug": "markup", "title": "Markup languages",
+      "summary": "Text with light annotations that describe structure: this is a heading, this is a link.",
+      "why": "Markup does not run. It tells another program how to present or understand text. Documentation, web pages and the instructions you give to AI agents are all markup.",
+      "languages": [
+        {"id": "markdown", "name": "Markdown (.md)", "text": "Created by John Gruber in 2004 so that plain text stays readable before it is rendered. Today it is the default for README files, wikis, and AI instruction files such as CLAUDE.md, AGENTS.md and SKILL.md.", "files": [["markdown-cheatsheet.md", "The Markdown you use every day, in one file"]], "docs": ["CommonMark specification", "https://commonmark.org/"], "more": ["Write a SKILL.md in the AI Skills Editor", "https://skill-editor.cloudschool.ai/"]}
+      ]
+    },
+    {
+      "slug": "scripting", "title": "Scripting languages",
+      "summary": "Short programs an interpreter runs directly. The daily tools of administrators and DevOps engineers.",
+      "why": "A script turns a task you repeat into a file you can test, share and schedule. There is no separate build step, so you see the result straight away.",
+      "languages": [
+        {"id": "powershell", "name": "PowerShell", "text": "Passes objects, not text, from one command to the next. The natural choice for Windows, Microsoft 365 and Azure, and it also runs on Linux and macOS.", "files": [["disk-report.ps1", "Warn when a drive is low on free space"]], "docs": ["PowerShell documentation", "https://learn.microsoft.com/powershell/"], "more": ["Windows and PowerShell quick reference", "https://windows.cloudschool.ai/"]},
+        {"id": "bash", "name": "Bash", "text": "The default shell on most Linux servers. It is at its best when it connects small programs with pipes. When a script grows past a page or two, move it to Python.", "files": [["disk-report.sh", "The same disk report for Linux"]], "docs": ["GNU Bash manual", "https://www.gnu.org/software/bash/manual/"], "more": ["Linux fundamentals and cheatsheet", "https://linux.cloudschool.ai/"]},
+        {"id": "python-scripting", "name": "Python", "text": "Readable, with a library for almost everything. Python is used both ways: as a quick script, as here, and as a full programming language.", "files": [["word_count.py", "Find the most common words in a file"]], "docs": ["Python documentation", "https://docs.python.org/3/"], "more": ["Edit scripts online", "https://scripts.cloudschool.ai/"]}
+      ]
+    },
+    {
+      "slug": "imperative", "title": "Imperative languages",
+      "summary": "You write the steps, in order, and the computer follows them. Most applications are built this way.",
+      "why": "Imperative code answers the question how. You control every step, so you can build anything, and you are also responsible for every step. Most of these languages mix in object-oriented and functional styles too.",
+      "languages": [
+        {"id": "python", "name": "Python", "text": "The main language of data science, machine learning and AI agents, and a good first language. The word count example keeps its logic in a function, so you can import and test it.", "files": [["word_count.py", "A small program with a reusable function"]], "docs": ["Python tutorial", "https://docs.python.org/3/tutorial/"], "more": ["Machine Learning Academy, with Python labs", "https://ml.cloudschool.ai/"]},
+        {"id": "csharp", "name": ".NET C#", "text": "A strongly typed, compiled language for web services, desktop, games and cloud. Since .NET 10 you can run a single .cs file without a project.", "files": [["Temperature.cs", "Convert Celsius to Fahrenheit"]], "docs": ["C# documentation", "https://learn.microsoft.com/dotnet/csharp/"], "more": ["Code quality and secure by design", "https://dev.cloudschool.ai/academy/"]},
+        {"id": "qsharp", "name": "Q#", "text": "Microsoft's language for quantum programs. You allocate qubits, apply operations such as H, and measure. It runs on a free simulator before you go near real quantum hardware.", "files": [["RandomBit.qs", "Make a random bit with one qubit"]], "docs": ["Azure Quantum documentation", "https://learn.microsoft.com/azure/quantum/"], "more": ["Quantum computing atlas", "https://quantum.cloudschool.ai/"]},
+        {"id": "javascript", "name": "JavaScript", "text": "The language of the browser, and with Node.js also of servers and tools. It began as a scripting language in 1995. Large projects usually add types with TypeScript.", "files": [["site-check.js", "Check that a list of web pages answers"]], "docs": ["MDN JavaScript guide", "https://developer.mozilla.org/docs/Web/JavaScript"], "more": ["Developer APIs from CloudSchool", "https://developers.cloudschool.ai/"]}
+      ]
+    },
+    {
+      "slug": "declarative", "title": "Declarative languages",
+      "summary": "You describe the result you want, and a tool works out the steps. The basis of infrastructure as code.",
+      "why": "Declarative code answers the question what. Run it twice and nothing changes the second time, because the wanted state is already there. JSON and YAML are data formats, not programming languages. They are here because most declarative tools read them.",
+      "languages": [
+        {"id": "ansible", "name": "Ansible", "text": "Configures servers and network devices over SSH or WinRM, with no agent to install. Playbooks are YAML files that list tasks, and each task names a wanted state.", "files": [["webserver.playbook.yml", "Install Nginx and keep it running"]], "docs": ["Ansible documentation", "https://docs.ansible.com/"], "more": ["Infrastructure as Code Academy", "https://iac.cloudschool.ai/"]},
+        {"id": "json", "name": "JSON", "text": "The common data format of web APIs. Strict and simple: double quotes, no comments, no trailing commas.", "files": [["settings.json", "Application settings as JSON"]], "docs": ["json.org", "https://www.json.org/"], "more": ["Try JSON with the CloudSchool API", "https://developers.cloudschool.ai/"]},
+        {"id": "yaml", "name": "YAML", "text": "The same kind of data, easier to read and with comments. Kubernetes, GitHub Actions and Ansible all use it. Indentation has meaning, so use spaces and never tabs.", "files": [["settings.yaml", "The same settings as YAML"]], "docs": ["yaml.org", "https://yaml.org/"], "more": ["Cloud Native Atlas", "https://cloud-native.cloudschool.ai/"]},
+        {"id": "bicep-arm", "name": "Azure Bicep and ARM", "text": "ARM templates are the JSON that Azure Resource Manager reads. Bicep is the shorter language that compiles to ARM. Both files below create the same storage account, so you can compare them.", "files": [["storage.bicep", "A secure storage account in Bicep"], ["storage.arm.json", "The same account as an ARM template"]], "docs": ["Bicep documentation", "https://learn.microsoft.com/azure/azure-resource-manager/bicep/"], "more": ["Azure IaC", "https://iac-azure.cloudschool.ai/"]},
+        {"id": "terraform", "name": "Terraform", "text": "One language, HCL, for many clouds and services. Terraform keeps a state file of what it created, and terraform plan shows every change before you apply it.", "files": [["storage.tf", "A storage account on Azure"]], "docs": ["Terraform documentation", "https://developer.hashicorp.com/terraform/docs"], "more": ["Edit Terraform online", "https://iac.cloudschool.ai/"]}
+      ]
+    }
+  ]
+}

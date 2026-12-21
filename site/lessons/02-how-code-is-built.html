@@ -1,0 +1,30 @@
+<!-- {"title": "How code is built", "summary": "Assemblers, compilers and interpreters, low-level and high-level languages, system and application software.", "minutes": 5} -->
+<p>A processor only runs machine code: numbers that mean load, add, compare or jump. Everything else has to be translated. Knowing who translates, and when, explains most differences between languages.</p>
+<h2 id="translators">Three translators</h2>
+<table>
+<tr><th>Translator</th><th>Input</th><th>When</th><th>Example</th></tr>
+<tr><td>Assembler</td><td>Assembly language, close to one line per machine instruction</td><td>Before the program runs</td><td>NASM, GNU as</td></tr>
+<tr><td>Compiler</td><td>A whole program in a high-level language</td><td>Before the program runs</td><td>GCC and Clang for C, rustc for Rust, Bicep to ARM JSON</td></tr>
+<tr><td>Interpreter</td><td>Source code or bytecode, step by step</td><td>While the program runs</td><td>Bash, CPython</td></tr>
+</table>
+<p>Many languages combine them. C# is compiled to intermediate language, and a just-in-time (JIT) compiler turns that into machine code while the program runs. Python compiles your file to bytecode first and then interprets it. JavaScript engines such as V8 start by interpreting and compile the parts that run often.</p>
+<div class="diagram">C source  ─► compiler ─► assembly ─► assembler ─► object files ─► linker ─► executable
+C# source ─► compiler ─► intermediate language ─► JIT at run time ─► machine code
+Python    ─► bytecode ─► interpreter runs it</div>
+<h2 id="levels">Low level and high level</h2>
+<p>A low-level language stays close to the hardware. You decide where data sits in memory and which register holds it. A high-level language hides that, so you write less and it runs on many processors. C sits in between: high level compared to assembly, low level compared to Python.</p>
+<p>The same addition at two levels:</p>
+<pre><code>; x86-64 assembly
+mov eax, 2
+add eax, 3
+
+# Python
+total = 2 + 3</code></pre>
+<h2 id="software">System software and application software</h2>
+<ul>
+<li><strong>System software</strong> runs the machine and serves other programs: firmware, operating system kernels, drivers, hypervisors, shells and compilers. It is mostly written in C, C++ and, more and more, Rust.</li>
+<li><strong>Application software</strong> helps a person do something: a browser, a spreadsheet, a mobile app, a web shop. It is written in C#, Java, JavaScript, Python, Swift and many others.</li>
+</ul>
+<p>Read more about the layer in between on <a href="https://os.cloudschool.ai/">os.cloudschool.ai</a>.</p>
+<h2 id="pipeline">From source to users</h2>
+<p>In a team, building is automated. A pipeline takes each change, compiles it, runs the tests, scans it for known problems, packages it and deploys it. That is continuous integration and delivery (CI/CD). See <a href="https://dev.cloudschool.ai/">dev.cloudschool.ai</a> for the full practice.</p>

@@ -8,3 +8,24 @@
 
 # code
 CloudSchool Code Snippets
+
+
+This repository holds two things:
+
+- **code.cloudschool.ai**, the website: https://code.cloudschool.ai
+- **Longer scripts and templates** in `bash/`, `csharp/`, `iac/`, `powershell/`, `python/` and `sql/`
+
+## Website
+
+Static site, no backend. Only `public/` is served.
+
+```
+site/site.json            SEO text, navigation, the four language categories
+site/lessons/NN-slug.html academy lessons (first line is a JSON comment)
+public/snippets/          the downloadable files, shown on the category pages
+scripts/build.py          writes public/: pages, 404, sitemap.xml, llms.txt and the snippets zip
+```
+
+Edit, then run `python3 scripts/build.py` and commit `public/` too. The network bar, `public/brand/` and the
+CSAI-BRAND block come from cloudschoolai/sitemap `network/build.py`.
+Deployed on push to main by Cloudflare Workers Builds (`npx wrangler deploy`).

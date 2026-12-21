@@ -1,0 +1,32 @@
+# CloudSchool Code (code.cloudschool.ai)
+> A short, practical guide to code: markup, scripting, imperative and declarative languages with small snippets to download, how code is written and built, its history, and how AI assistants and Git changed code review.
+
+- Directory: [sitemap.cloudschool.ai](https://sitemap.cloudschool.ai)
+- Main site: [cloudschool.ai](https://cloudschool.ai)
+
+## Languages
+- [Markup languages](https://code.cloudschool.ai/markup/): Text with light annotations that describe structure: this is a heading, this is a link. (Markdown (.md))
+- [Scripting languages](https://code.cloudschool.ai/scripting/): Short programs an interpreter runs directly. The daily tools of administrators and DevOps engineers. (PowerShell, Bash, Python)
+- [Imperative languages](https://code.cloudschool.ai/imperative/): You write the steps, in order, and the computer follows them. Most applications are built this way. (Python, .NET C#, Q#, JavaScript)
+- [Declarative languages](https://code.cloudschool.ai/declarative/): You describe the result you want, and a tool works out the steps. The basis of infrastructure as code. (Ansible, JSON, YAML, Azure Bicep and ARM, Terraform)
+
+## Snippets
+- [RandomBit.qs](https://code.cloudschool.ai/snippets/RandomBit.qs)
+- [Temperature.cs](https://code.cloudschool.ai/snippets/Temperature.cs)
+- [disk-report.ps1](https://code.cloudschool.ai/snippets/disk-report.ps1)
+- [disk-report.sh](https://code.cloudschool.ai/snippets/disk-report.sh)
+- [markdown-cheatsheet.md](https://code.cloudschool.ai/snippets/markdown-cheatsheet.md)
+- [settings.json](https://code.cloudschool.ai/snippets/settings.json)
+- [settings.yaml](https://code.cloudschool.ai/snippets/settings.yaml)
+- [site-check.js](https://code.cloudschool.ai/snippets/site-check.js)
+- [storage.arm.json](https://code.cloudschool.ai/snippets/storage.arm.json)
+- [storage.bicep](https://code.cloudschool.ai/snippets/storage.bicep)
+- [storage.tf](https://code.cloudschool.ai/snippets/storage.tf)
+- [webserver.playbook.yml](https://code.cloudschool.ai/snippets/webserver.playbook.yml)
+- [word_count.py](https://code.cloudschool.ai/snippets/word_count.py)
+
+## Code Academy
+- [01 How code is written](https://code.cloudschool.ai/academy/how-code-is-written/): Text editors, IDEs, AI-first editors and terminal agents: what each one is for and how to choose.
+- [02 How code is built](https://code.cloudschool.ai/academy/how-code-is-built/): Assemblers, compilers and interpreters, low-level and high-level languages, system and application software.
+- [03 A short history of code](https://code.cloudschool.ai/academy/history-of-code/): From Ada Lovelace and punched cards to high-level languages, open source and AI coding agents.
+- [04 Code review with Git and GitHub](https://code.cloudschool.ai/academy/code-review-with-git/): How teams moved from printed listings to pull requests, and how to review code when an AI wrote part of it.
