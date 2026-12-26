@@ -79,8 +79,16 @@
     5014
    ],
    [
+    "powershell/windows-server/InstallWindowsSoftware.ps1",
+    5003
+   ],
+   [
     "powershell/windows-server/RunWeeklyMaintenance.ps1",
     46824
+   ],
+   [
+    "powershell/windows-server/UninstallWindowsSoftware.ps1",
+    4597
    ],
    [
     "python/ML/FFmpeg/FFmpeg-snippets.py",

@@ -1,356 +1,110 @@
-#region Namespaces
-#----------------------------------------------------------[Namespaces]----------------------------------------------------------
-using namespace System.Management.Automation.Host
-#endregion Namespaces
-
-#region ScriptRequirements
-#----------------------------------------------------------[Script requirements]----------------------------------------------------------
-#requires -version 4
-#requires -Modules logging
-#endregion ScriptRequirements
-
-#region Documentation
-#----------------------------------------------------------[Script documentation]----------------------------------------------------------
+#Requires -Version 5.1
 <#
 .SYNOPSIS
-  This script automates Windows software uninstallation fom multiple machines provided in a csv list
+  Installs one MSI package on the Windows machines listed in a CSV file.
 .DESCRIPTION
-  The script installs software components statically specified inside the script into multiple Windows servers or clients provided in a csv file.
-.PARAMETER WindowsMachineList
-  Provide name of csv file containing the list of Windows servers or clients on which to install software.
-  This .csv file can be chosen by the user via the Powershell menu function during runtime
-.INPUTS Csv File
-  The script takes a WindowsMachineList.csv file as input.
-.OUTPUTS Log File
-  The script execution log file is stored in C:\Scripts\Cloud\WindowsMachineSoftwareInstallation.log
-.NOTES
-  Version:        1.0
-  Author:         Stefanos Cloud
-  Creation Date:  
-  Purpose/Change: Initial script development
-  External PS repositories:   The script utilizes the following reposities and modules: 
-    * Powershell Logging functions from https://github.com/EsOsO/Logging/wiki/Usage.   
+  For each machine the script checks whether the product is already installed, copies the MSI file to it,
+  installs it silently without a restart, checks the result and removes the copy.
+  A problem on one machine is reported and the script continues with the next one.
+
+  Run it as a user who is an administrator on the machines. PowerShell remoting must be enabled on them.
+  Start with -WhatIf, then with one test machine.
+.PARAMETER Path
+  The MSI file to install.
+.PARAMETER ProductName
+  The exact name the product shows in "Installed apps" after the installation.
+.PARAMETER ComputerListPath
+  CSV file with the column "Servers", one machine per row. See Servers-DEMO-ONLY.csv.
+.PARAMETER LogPath
+  CSV file for the results. By default a new file in the current folder.
 .EXAMPLE
-  InstallWindowsSoftware.ps1 WindowsMachines.csv
-  
+  .\InstallWindowsSoftware.ps1 -Path .\7z.msi -ProductName '7-Zip 24.09 (x64 edition)' -ComputerListPath .\Servers.csv -WhatIf
+  Shows what would happen and installs nothing.
+.OUTPUTS
+  One result per machine: Computer, Status, Detail.
+.NOTES
+  Rewritten in December 2026. Checked with simulated machines, not yet on real Windows machines.
 #>
-#endregion Documentation
-
-#region StaticVariables
-#----------------------------------------------------------[Static Variables]----------------------------------------------------------
-#Script Version
-$sScriptVersion = '1.0'
-#Log File Info
-$sLogPath = 'C:\Scripts\Cloud\Logs'
-$sCurrentDate = (get-date).ToString('ddMMyyyy')
-$sLogFilename = "WindowsMachineSoftwareInstallation_$sCurrentDate.log"
-#Various static variables go here
-$sDefaultMachineList = 'C:\Scripts\Cloud\DefaultMachineList.csv'
-#endregion StaticVariables
-
-#region Parameters
-#---------------------------------------------------------[Script Parameters]------------------------------------------------------
-<#Param (
-
-     [Parameter()]
-     [string] $WindowsMachineList,
- 
-     [Parameter()]
-     [string] $GetApp1
+[CmdletBinding(SupportsShouldProcess, ConfirmImpact = 'High')]
+param (
+    [Parameter(Mandatory)] [ValidatePattern('\.msi$')] [ValidateScript({ Test-Path -LiteralPath $_ -PathType Leaf })] [string] $Path,
+    [Parameter(Mandatory)] [ValidateNotNullOrEmpty()] [string] $ProductName,
+    [Parameter(Mandatory)] [ValidateScript({ Test-Path -LiteralPath $_ -PathType Leaf })] [string] $ComputerListPath,
+    [string] $LogPath = (Join-Path (Get-Location) ('InstallWindowsSoftware_{0:yyyyMMdd_HHmmss}.csv' -f (Get-Date)))
 )
-#>
-#endregion Parameters
 
-#region Initializations
-#---------------------------------------------------------[Initializations]--------------------------------------------------------
-#Set Error Action to Stop
 $ErrorActionPreference = 'Stop'
-#Import Modules & Snap-ins
-#WriteLogEntry module is available in Daas-Mgmt server under C:\Scripts\Cloud\PSLogging folder.
-Import-Module -Name Logging -Verbose
-Set-LoggingDefaultLevel -Level 'DEBUG' 
-Add-LoggingTarget -Name File -Configuration @{Level = 'DEBUG'; Path = "$sLogPath\$sLogFilename"}
-#Citrix Powershell SDK snap-ins initialization
-#endregion Initializations
 
-#region Functions
-#-----------------------------------------------------------[Functions]------------------------------------------------------------
-# Use function template below to add all script functions in this region
-
-function CheckIfExists {
-<# Function documentation
-        .SYNOPSIS
-Checks if specific software already exists, i.e. if it is already installed on the Windows machine in question
-.DESCRIPTION
-        .PARAMETER MachineName
-        MachineName on which to check presence of the software.
-        .INPUTS
-        N/A
-        .OUTPUTS
-        N/A
-        .EXAMPLE
-        PS> extension -name "File"
-        File.txt
-        .LINK
-        Online version: https://github.com/stefanoscloud
-    #>
-Param ([string]$ServerName)
-Param ([string]$GetApp1)
-
-  Begin {
-    Write-Log -Level INFO -Message "Function CheckIfExists is being initialized"
-  }
-
-  Process {
-    Try 
-    {
-
-    Invoke-Command -ComputerName $ServerName -ScriptBlock 
-    {
-       if (Get-WmiObject -Class Win32_Product | Where-Object {$_.Name -eq "$GetApp1"})
-     {
-      return $true;
-     }
-     return $false;
-
-    }
-    
-
-
-        }
-
-          Catch {
-    Write-Log -Level ERROR -Message 'This is the exception stack of CheckIfExists function: {0}!' -Arguments $_.Exception 
-    $PSCmdlet.ThrowTerminatingError($PSItem)
-    Break
-  }
-
-          End {
-    If ($?) {
-      Write-Log -Level INFO -Message "Function CheckIfExists execution completed successfully."
-    }
-  }
-
-      }
-
-
-
+# Runs on the remote machine. Reads the registry, because Win32_Product is slow and can start repairs.
+$findProduct = {
+    param ($Name)
+    $keys = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*',
+            'HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*'
+    Get-ItemProperty -Path $keys -ErrorAction SilentlyContinue |
+        Where-Object { $_.DisplayName -eq $Name } |
+        Select-Object DisplayName, DisplayVersion
 }
 
-
-
-function InstallSoftware {
-<# Function documentation
-        .SYNOPSIS
-       Installs software components into a Windows machine
-        .DESCRIPTION
-        .PARAMETER MachineName
-        MachineName of which to install software components.
-        .INPUTS
-        N/A
-        .OUTPUTS
-        N/A
-        .EXAMPLE
-        PS> extension -name "File"
-        File.txt
-        .LINK
-        Online version: https://github.com/stefanoscloud
-    #>
-  #Param ([string]$MachineName)
-  #Param ([string]$GetApp1)
-
-  Begin {
-    Write-Log -Level INFO -Message "Function InstallSoftware is being initialized"
-  }
-
-  Process {
-    Try 
-    {
-
-        }
-
-         Catch {
-    Write-Log -Level ERROR -Message 'This is the exception stack of InstallSoftware function: {0}!' -Arguments $_.Exception 
-    $PSCmdlet.ThrowTerminatingError($PSItem)
-    Break
-  }
-
-
-
-      }
-
-
-
-  End {
-    If ($?) {
-      Write-Log -Level INFO -Message "Function InstallSoftware execution completed successfully."
-    }
-  }
-
- 
-
+$installMsi = {
+    param ($File)
+    (Start-Process -FilePath msiexec.exe -ArgumentList "/i `"$File`" /qn /norestart" -Wait -PassThru).ExitCode
 }
 
+$computers = @(Import-Csv -LiteralPath $ComputerListPath | ForEach-Object { "$($_.Servers)".Trim() } | Where-Object { $_ } | Select-Object -Unique)
+if (-not $computers) { throw "No machines found. The CSV file needs a column named 'Servers'." }
 
-
-
-function UnInstallSoftware {
-<# Function documentation
-        .SYNOPSIS
-       Uninstalls software components from a Windows machine.
-        .DESCRIPTION
-        .PARAMETER MachineName
-        MachineName of which to uninstall software components.
-        .INPUTS
-        N/A
-        .OUTPUTS
-        N/A
-        .EXAMPLE
-        PS> extension -name "File"
-        File.txt
-        .LINK
-        Online version: https://github.com/stefanoscloud
-    #>
-  #Param ([string]$MachineName)
-  #Param ([string]$GetApp1)
-
-  Begin {
-    Write-Log -Level INFO -Message "Function UnInstallSoftware is being initialized"
-  }
-
-  Process {
-
-
-
-    Try 
-    {
-#Core commands below for one machine
-# $App1 = Get-WmiObject -Class Win32_Product | Where-Object {$_.Name -like "$GetApp1"}
-# $App1.Uninstall()
-
-
-#Remote Powershell invocation as per the machine csv file
-        $ServerListCsvPath = Read-Host "Provide the absolute path to the csv file containing all servers to include for software uninstallation. Use pre-formatted csv. Leave blank for default path."
-        if(!$ServerListCsvPath)
-        {
-          $ServerListCsvPathExport = Import-Csv $sDefaultMachineList
+$results = foreach ($computer in $computers) {
+    $session = $null
+    $remoteFolder = $null
+    $status = 'Failed'
+    $detail = ''
+    try {
+        $session = New-PSSession -ComputerName $computer
+        $found = @(Invoke-Command -Session $session -ScriptBlock $findProduct -ArgumentList $ProductName)
+        if ($found) {
+            $status = 'Skipped'
+            $detail = "Already installed, version $($found[0].DisplayVersion)"
+        }
+        elseif (-not $PSCmdlet.ShouldProcess($computer, "Install $ProductName")) {
+            $status = 'Skipped'
+            $detail = 'Not confirmed, or -WhatIf'
         }
         else {
-          $ServerListCsvPathExport = Import-Csv $ServerListCsvPath
+            $remoteFolder = Invoke-Command -Session $session -ScriptBlock {
+                $folder = Join-Path $env:TEMP ([guid]::NewGuid())
+                (New-Item -Path $folder -ItemType Directory).FullName
+            }
+            Copy-Item -LiteralPath $Path -Destination $remoteFolder -ToSession $session
+            $file = $remoteFolder + '\' + (Split-Path -Path $Path -Leaf)
+            $code = Invoke-Command -Session $session -ScriptBlock $installMsi -ArgumentList $file
+            if ($code -notin 0, 3010, 1641) {
+                $detail = "msiexec returned $code"
+            }
+            elseif (-not (Invoke-Command -Session $session -ScriptBlock $findProduct -ArgumentList $ProductName)) {
+                $detail = "msiexec returned $code, but '$ProductName' is not in the list of installed products. Check the name."
+            }
+            else {
+                $status = 'Installed'
+                if ($code -ne 0) { $detail = 'Restart needed' }
+            }
         }
-        $ServerList = $ServerListCsvPathExport.Servers
-
-        Write-Log -Level INFO -Message "You have chosen to uninstall the $GetApp1 software from the following machines:"
-        Write-Log -Level INFO -Message "$ServerList"
-        Write-Host -ForegroundColor "Yellow" "You have chosen to uninstall the $GetApp1 software from the following machines:"
-        Write-Host -ForegroundColor "Yellow" "$ServerList"
-        Read-Host "Press Enter to continue..."
-        Write-Log -Level INFO -Message "Uninstalling software from machines..."
-        Write-Host -ForegroundColor "Yellow" "Uninstalling software from machines..."
-        foreach ($Server in $ServerList)
-        {
-          Invoke-Command -ComputerName $ServerName -ScriptBlock {Start-Process $App1 = Get-WmiObject -Class Win32_Product | Where-Object {$_.Name -like "$GetApp1"}; $App1.Uninstall()}
-          Write-Log -Level INFO -Message "Uninstalling software from machine $Server..."
-          Write-Host -ForegroundColor "Yellow" "Uninstalling software from machine $Server..."
-        }
-        Write-Log -Level INFO -Message "Waiting for all machines' uninstallation to complete..."
-        Write-Host -ForegroundColor "Yellow" "Waiting for all machines' uninstallation to complete..."
-   
-        foreach ($Server in $ServerList)
-        {
-        
-          Start-Sleep 20
-         while (Invoke-Command -ComputerName $ServerName -ScriptBlock {CheckIfExists($GetApp1)} -eq $true )
-        
-{
-
-{Start-Sleep 20}
-          
-}
-
-          Write-Log -Level INFO -Message "Machine $Server software uninstallation completed"
-          Write-Host -ForegroundColor "DarkGreen" "Machine $Server software uninstallation completed"
-
-        }
-        Start-Sleep 20
-        Write-Log -Level INFO -Message "All machines' uninstallations have been completed"
-        Write-Host -ForegroundColor "DarkGreen" "All machines' uninstallations have been completed"
-
-
-
-        }
-
-
-  Catch {
-    Write-Log -Level ERROR -Message 'This is the exception stack of UnInstallSoftware function: {0}!' -Arguments $_.Exception 
-    $PSCmdlet.ThrowTerminatingError($PSItem)
-    Break
-  }
-
-
-
-  
-
-      }
-
-      End {
-    If ($?) {
-      Write-Log -Level INFO -Message "Function UnInstallSoftware execution completed successfully."
     }
-  }
-
-
+    catch {
+        $status = 'Failed'
+        $detail = $_.Exception.Message
+    }
+    finally {
+        if ($session) {
+            if ($remoteFolder) {
+                Invoke-Command -Session $session -ErrorAction SilentlyContinue -ArgumentList $remoteFolder -ScriptBlock {
+                    param ($Folder) Remove-Item -LiteralPath $Folder -Recurse -Force -ErrorAction SilentlyContinue
+                }
+            }
+            Remove-PSSession -Session $session
+        }
+    }
+    [pscustomobject]@{ Computer = $computer; Status = $status; Detail = $detail }
 }
 
-
-
-
-#endregion Functions
-
-
-
-
-#region MainScript
-#-----------------------------------------------------------[Main script]------------------------------------------------------------
-
-#Start Logging
-# Start-Log -LogPath $sLogPath -LogName $sLogName -ScriptVersion $sScriptVersion
-
-#Main script Execution goes here
-Try  {
-
-  $GetApp1 = $args[0]
-  
- #Install
- #If (!CheckIfExists($GetApp1))
- #{
- #InstallSoftware($GetApp1)
- #}
- 
- Write-Host "Checking presence of $GetApp1 software and then uninstalling the software"
- #UnInstall
- If (CheckIfExists($GetApp1))
- {
-   Write-Host "Uninstalling $GetApp1..."
- UnInstallSoftware($GetApp1)
- }
-  
-     }
-
-     Catch {
-      Write-Log -Level ERROR -Message 'This is the exception stack of the main script: {0}!' -Arguments $_.Exception       
-      $PSCmdlet.ThrowTerminatingError($PSItem)
-      Break
-      }
-
-Finally {
-    Write-Log -Level INFO -Message "Main script execution completed successfully."
-        }
-  
-  
-
-
-#Stop Logging
-#Stop-Log -LogPath $sLogFile
-
-#endregion MainScript
+$results | Export-Csv -LiteralPath $LogPath -NoTypeInformation -Encoding UTF8 -WhatIf:$false -Confirm:$false
+$results

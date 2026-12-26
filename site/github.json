@@ -9,7 +9,7 @@
     "code": {
       "title": "Script and template library",
       "summary": "Scripts for Windows Server, Hyper-V, Active Directory and SQL Server, starter templates for PowerShell, Python, C#, Bicep, ARM, Terraform and Pulumi, and Python notes for machine learning. It also holds the source of this website.",
-      "skip": ["public/", "site/", "scripts/", "powershell/windows-server/pslogging/", "powershell/windows-server/InstallWindowsSoftware.ps1", "powershell/windows-server/UninstallWindowsSoftware.ps1"]
+      "skip": ["public/", "site/", "scripts/", "powershell/windows-server/pslogging/"]
     },
     "udemy-free-course-AAA-framework": {
       "title": "AI Augmented Administration (AAA)",
@@ -44,6 +44,8 @@
     "code/powershell/script-library/permissions/ntfs-permissions-report.ps1": ["NTFS permissions report", "Lists who has access to every folder under a path."],
     "code/powershell/script-library/templates/PSTemplate.ps1": ["PowerShell script template", "Structure for a larger script: documentation, parameters, logging and a menu."],
     "code/powershell/script-library/templates/OptimizedPSTemplateWithPester.ps1": ["PowerShell template with Pester tests", "A shorter script template with a place for tests."],
+    "code/powershell/windows-server/InstallWindowsSoftware.ps1": ["Install an MSI on many Windows machines", "Reads the machines from a CSV file and reports the result of each one. Start with -WhatIf and one test machine."],
+    "code/powershell/windows-server/UninstallWindowsSoftware.ps1": ["Uninstall an MSI product from many Windows machines", "Finds the product by its exact name and reports the result of each machine. Start with -WhatIf and one test machine."],
     "code/powershell/windows-server/RunWeeklyMaintenance.ps1": ["Weekly maintenance for Citrix Windows servers", "Maintenance mode, user logoff, updates, reboots and service checks. It signs users out and restarts servers, so test it first."],
     "code/python/ML/FFmpeg/FFmpeg-snippets.py": ["FFmpeg notes", "Turn a video into images from Python."],
     "code/python/ML/datasets/CAIP-210-datasets.txt": ["Free machine learning datasets", "Public datasets used in the CAIP-210 course, with the source of each one.", "Sample data"],
