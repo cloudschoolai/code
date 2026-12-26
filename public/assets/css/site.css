@@ -96,3 +96,27 @@ pre .copy-code:hover { background: var(--cs-slate-700); }
 .langs { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .langs a { display: inline-block; border: 1px solid var(--cs-border-strong); border-radius: var(--cs-radius-md); padding: 4px 10px; font-size: 14px; text-decoration: none; }
 .langs a:hover { border-color: var(--cs-link); }
+
+/* /github/: repositories and the searchable file list */
+[hidden] { display: none !important; }
+.repo-card { display: flex; flex-direction: column; }
+.repo-cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+.repo-card .repo-name { margin-bottom: 8px; overflow-wrap: anywhere; }
+.repo-card .repo-facts { margin-top: auto; padding-top: 12px; font-size: 13px; }
+.repo-card .repo-links { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; margin-top: 12px; }
+.repo-card .button { padding: 7px 14px; font-size: 15px; }
+.file-search { display: flex; flex-wrap: wrap; gap: 14px; margin: 16px 0 8px; }
+.file-search label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 600; color: var(--cs-text-heading); flex: 1 1 200px; min-width: 0; }
+.file-search .grow { flex: 2 1 300px; }
+.file-search input, .file-search select { font: 16px/24px var(--cs-font-sans); width: 100%; height: 46px; padding: 10px 12px; border-radius: var(--cs-radius-md); border: 1px solid var(--cs-slate-500); background: var(--cs-bg); color: var(--cs-text); }
+.file-search input::placeholder { color: var(--cs-text-muted); opacity: 1; }
+.repo-files h3 { scroll-margin-top: 90px; margin-top: 1.8em; }
+.files { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 0 32px; }
+.files li { border-top: 1px solid var(--cs-border); padding: 12px 0; min-width: 0; }
+.files p { margin: 0; font-size: 15px; color: var(--cs-text-muted); }
+.files .file-title { font-weight: 600; }
+.files .kind { display: inline-block; font-size: 12px; font-weight: 600; line-height: 20px; padding: 0 8px; border: 1px solid var(--cs-border); border-radius: var(--cs-radius-pill); background: var(--cs-surface-brand); color: var(--cs-text-heading); white-space: nowrap; }
+.files .file-path { font-family: var(--cs-font-mono); font-size: 12px; overflow-wrap: anywhere; margin-top: 2px; }
+.link-button { background: none; border: 0; padding: 0; font: inherit; color: var(--cs-link); text-decoration: underline; cursor: pointer; }
+/* On phones the menu takes several rows, so it scrolls away instead of covering the page. */
+@media (max-width: 700px) { .site-header { position: static; } .header-row { padding-top: 12px; padding-bottom: 12px; } .theme-toggle { margin-left: auto; } .site-nav { order: 1; } }

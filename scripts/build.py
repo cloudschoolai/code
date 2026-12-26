@@ -8,6 +8,8 @@ public/snippets/      the downloadable files; category pages show their content
 site/lessons/NN-slug.html
                       one lesson each. First line is a JSON comment:
                       <!-- {"title": "...", "summary": "...", "minutes": 10} -->
+site/github.json      the GitHub section, see scripts/github_index.py. With --refresh-github the build first asks
+                      GitHub for the current list of public repositories; Cloudflare does that on every deploy.
 
 The CSAI-BRAND <head> block and the CSAI-NETWORK bar are written by
 github.com/cloudschoolai/sitemap network/build.py. This script copies both blocks from the
@@ -20,7 +22,10 @@ import html
 import json
 import os
 import re
+import sys
 import zipfile
+
+import github_index
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "site")
@@ -41,9 +46,13 @@ def read(path):
 
 
 def write(path, text):
+    """Write the file and tell whether its content is new."""
     os.makedirs(os.path.dirname(path), exist_ok=True)
+    if os.path.exists(path) and read(path) == text:
+        return False
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(text)
+    return True
 
 
 def existing_blocks():
@@ -75,7 +84,7 @@ def load_lessons():
     return out
 
 
-def page(site, brand, net, *, title, desc, path, crumbs, body, jsonld=None, noindex=False):
+def page(site, brand, net, *, title, desc, path, crumbs, body, jsonld=None, noindex=False, script=None):
     url = f"https://{site['domain']}{path}"
     hrefs = [h for _, h in site["nav"]]
     def active(href):
@@ -101,6 +110,7 @@ def page(site, brand, net, *, title, desc, path, crumbs, body, jsonld=None, noin
     ld = ""
     if jsonld:
         ld = '  <script type="application/ld+json">\n' + json.dumps(jsonld, indent=2, ensure_ascii=False) + "\n  </script>\n"
+    extra = f'  <script src="{e(script)}" defer></script>\n' if script else ""
     robots = '  <meta name="robots" content="noindex">\n' if noindex else ""
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -140,7 +150,7 @@ def page(site, brand, net, *, title, desc, path, crumbs, body, jsonld=None, noin
       <p class="muted">Facts that change fast (SDK versions, model names, prices) were checked on {site['checked']}. Always confirm against the official docs linked on each page. Questions or corrections: <a href="https://cloudschool.ai/#contact" data-csai-mail="help" aria-label="help at cloudschool dot ai">help [at] cloudschool [dot] ai</a>.</p>
     </div>
   </footer>
-{net}  <script src="/copy-for-llm.js" defer></script>
+{net}{extra}  <script src="/copy-for-llm.js" defer></script>
 </body>
 </html>
 """
@@ -197,6 +207,23 @@ def main():
     dom = site["domain"]
     provider = {"@type": "Organization", "name": "CloudSchool.ai", "url": "https://cloudschool.ai"}
     urls = []
+    old_map = os.path.join(PUB, "sitemap.xml")
+    lastmod = dict(re.findall(r"<loc>https://[^/]+(/[^<]*)</loc><lastmod>([^<]+)", read(old_map))) if os.path.exists(old_map) else {}
+
+    def publish(path, text):
+        """Write one page and list it in the sitemap. An unchanged page keeps its date."""
+        if write(os.path.join(PUB, *path.strip("/").split("/"), "index.html"), text) or path not in lastmod:
+            lastmod[path] = TODAY.isoformat()
+        urls.append(path)
+
+    gh = json.loads(read(os.path.join(DATA, "github.json")))
+    gh_file = os.path.join(DATA, "github-repos.json")
+    saved = json.loads(read(gh_file)) if os.path.exists(gh_file) else []
+    if "--refresh-github" in sys.argv[1:]:
+        saved = github_index.refresh(gh, saved)
+        write(gh_file, json.dumps(saved, indent=1, ensure_ascii=False) + "\n")
+    repos = github_index.load(gh, saved)
+    n_files = sum(len(r["files"]) for r in repos)
 
     def card(i, l):
         return (f'<a class="card lesson-card" href="/academy/{l["slug"]}/"><span class="num">{i:02d}</span>'
@@ -228,9 +255,11 @@ def main():
 {cards}
 </div></section>
 <section class="section"><div class="container">
+<h2 id="github">Longer scripts, labs and AI skills on GitHub</h2>
+<p>The snippets here are short on purpose. Our public GitHub repositories hold the rest: PowerShell for Windows Server, SQL Server queries, templates for Bicep and Terraform, and the labs, cheatsheets and AI skills from our courses. {n_files} files, in one searchable list.</p>
+<p class="actions"><a class="button button-secondary" href="/github/">Search our GitHub files</a></p>
 <h2 id="safely">Run snippets safely</h2>
 <p>Read a script before you run it, and try it on a test machine first. The Bicep, ARM and Terraform examples create a real storage account that may cost a little, so delete it when you finish.</p>
-<p>Looking for more? The <a href="https://github.com/cloudschoolai/code" rel="noopener">CloudSchool code repository</a> on GitHub holds longer scripts and templates.</p>
 </div></section>"""
     course = {
         "@context": "https://schema.org", "@type": "Course", "name": site["course_name"],
@@ -240,20 +269,24 @@ def main():
         "about": site["keywords"],
         "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT%dM" % sum(l["minutes"] for l in lessons)},
     }
-    write(os.path.join(PUB, "index.html"), page(site, brand, net, title=site["title"], desc=site["description"],
+    publish("/", page(site, brand, net, title=site["title"], desc=site["description"],
           path="/", crumbs=None, body=home_body, jsonld=course))
-    urls.append("/")
 
     # Language categories
     for i, c in enumerate(cats):
         ld = {"@context": "https://schema.org", "@type": "ItemList", "name": c["title"],
               "itemListElement": [{"@type": "ListItem", "position": n, "name": l["name"], "url": f"https://{dom}/{c['slug']}/#{l['id']}"}
                                   for n, l in enumerate(c["languages"], 1)]}
-        write(os.path.join(PUB, c["slug"], "index.html"), page(site, brand, net,
+        publish(f"/{c['slug']}/", page(site, brand, net,
               title=f"{c['title']}: {', '.join(l['name'] for l in c['languages'])} | CloudSchool.ai", desc=c["summary"],
               path=f"/{c['slug']}/", crumbs=[(site["topic"], "/"), (c["title"], None)],
               body=category_body(c, cats[i - 1] if i else None, cats[i + 1] if i + 1 < len(cats) else None), jsonld=ld))
-        urls.append(f"/{c['slug']}/")
+
+    # GitHub section
+    publish("/github/", page(site, brand, net, title="CloudSchool on GitHub: scripts, labs and AI skills | CloudSchool.ai",
+            desc=gh["description"], path="/github/", crumbs=[(site["topic"], "/"), ("GitHub", None)],
+            body=github_index.body(gh, repos), jsonld=github_index.jsonld(gh, repos, f"https://{dom}/github/"),
+            script="/assets/js/github.js"))
 
     # Academy index
     acad_body = f"""<section class="section"><div class="container">
@@ -267,10 +300,9 @@ def main():
     item_list = {"@context": "https://schema.org", "@type": "ItemList", "name": site["academy_title"],
                  "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": l["title"],
                                       "url": f"https://{dom}/academy/{l['slug']}/"} for i, l in enumerate(lessons)]}
-    write(os.path.join(PUB, "academy", "index.html"), page(site, brand, net,
+    publish("/academy/", page(site, brand, net,
           title=f"{site['topic']} Academy | {site['name']} | CloudSchool.ai", desc=site["academy_intro"],
           path="/academy/", crumbs=crumbs_a, body=acad_body, jsonld=item_list))
-    urls.append("/academy/")
 
     # Lessons
     for i, l in enumerate(lessons):
@@ -299,11 +331,10 @@ def main():
               "learningResourceType": "Lesson", "isAccessibleForFree": True, "inLanguage": "en",
               "timeRequired": f"PT{l['minutes']}M", "provider": provider,
               "isPartOf": {"@type": "Course", "name": site["course_name"], "url": f"https://{dom}/"}}
-        write(os.path.join(PUB, "academy", l["slug"], "index.html"), page(site, brand, net,
+        publish(f"/academy/{l['slug']}/", page(site, brand, net,
               title=f"{l['title']} | {site['topic']} Academy | CloudSchool.ai", desc=l["summary"],
               path=f"/academy/{l['slug']}/", crumbs=[(site["topic"], "/"), ("Academy", "/academy/"), (l["title"], None)],
               body=body, jsonld=ld))
-        urls.append(f"/academy/{l['slug']}/")
 
     # 404
     nf = f"""<section class="section notfound"><div class="container">
@@ -317,7 +348,7 @@ def main():
     # SEO / AEO files
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u in urls:
-        sm.append(f"  <url><loc>https://{dom}{u}</loc><lastmod>{TODAY.isoformat()}</lastmod></url>")
+        sm.append(f"  <url><loc>https://{dom}{u}</loc><lastmod>{lastmod[u]}</lastmod></url>")
     sm.append("</urlset>")
     write(os.path.join(PUB, "sitemap.xml"), "\n".join(sm) + "\n")
     llms = [f"# {site['name']} ({dom})", f"> {site['description']}", "",
@@ -326,6 +357,8 @@ def main():
     for c in cats:
         llms.append(f"- [{c['title']}](https://{dom}/{c['slug']}/): {c['summary']} ({', '.join(l['name'] for l in c['languages'])})")
     llms += ["", "## Snippets"] + [f"- [{n}](https://{dom}/snippets/{n})" for n in names]
+    llms += ["", "## GitHub repositories", f"- [Searchable list of all files](https://{dom}/github/)"]
+    llms += [f"- [{r['title']}]({r['url']}): {r['summary']}" for r in repos]
     llms += ["", f"## {site['topic']} Academy"]
     for i, l in enumerate(lessons):
         llms.append(f"- [{i + 1:02d} {l['title']}](https://{dom}/academy/{l['slug']}/): {l['summary']}")

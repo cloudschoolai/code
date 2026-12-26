@@ -10,6 +10,11 @@
     "directory": "./public",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
+  },
+  // Every deploy first asks GitHub for the current public repositories (scripts/github_index.py).
+  // If that is not possible, the pages committed in public/ are published as they are.
+  "build": {
+    "command": "python3 scripts/build.py --refresh-github || echo 'Build skipped, publishing the committed pages'"
   }
 
   // Optional: let `wrangler deploy` attach the custom domain for you.
