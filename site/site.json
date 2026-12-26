@@ -11,7 +11,7 @@
   "checked": "21 December 2026",
   "keywords": ["programming languages", "code snippets", "Markdown", "PowerShell", "Bash", "Python", "C#", "Q#", "JavaScript", "Ansible", "JSON", "YAML", "Bicep", "ARM templates", "Terraform", "compilers", "interpreters", "assemblers", "Git", "GitHub", "code review", "GitHub Copilot", "Claude Code"],
   "parent": {"name": "CloudSchool sitemap", "short": "Sitemap", "url": "https://sitemap.cloudschool.ai/"},
-  "nav": [["Home", "/"], ["Markup", "/markup/"], ["Scripting", "/scripting/"], ["Imperative", "/imperative/"], ["Declarative", "/declarative/"], ["Academy", "/academy/"]],
+  "nav": [["Home", "/"], ["Markup", "/markup/"], ["Scripting", "/scripting/"], ["Imperative", "/imperative/"], ["Declarative", "/declarative/"], ["GitHub", "/github/"], ["Academy", "/academy/"]],
   "categories": [
     {
       "slug": "markup", "title": "Markup languages",

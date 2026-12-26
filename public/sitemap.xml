@@ -1,13 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://code.cloudschool.ai/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://code.cloudschool.ai/markup/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://code.cloudschool.ai/scripting/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://code.cloudschool.ai/imperative/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://code.cloudschool.ai/declarative/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://code.cloudschool.ai/academy/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://code.cloudschool.ai/academy/how-code-is-written/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://code.cloudschool.ai/academy/how-code-is-built/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://code.cloudschool.ai/academy/history-of-code/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://code.cloudschool.ai/academy/code-review-with-git/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://code.cloudschool.ai/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://code.cloudschool.ai/markup/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://code.cloudschool.ai/scripting/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://code.cloudschool.ai/imperative/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://code.cloudschool.ai/declarative/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://code.cloudschool.ai/github/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://code.cloudschool.ai/academy/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://code.cloudschool.ai/academy/how-code-is-written/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://code.cloudschool.ai/academy/how-code-is-built/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://code.cloudschool.ai/academy/history-of-code/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://code.cloudschool.ai/academy/code-review-with-git/</loc><lastmod>2026-12-26</lastmod></url>
 </urlset>

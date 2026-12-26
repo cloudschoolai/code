@@ -25,6 +25,13 @@
 - [webserver.playbook.yml](https://code.cloudschool.ai/snippets/webserver.playbook.yml)
 - [word_count.py](https://code.cloudschool.ai/snippets/word_count.py)
 
+## GitHub repositories
+- [Searchable list of all files](https://code.cloudschool.ai/github/)
+- [Script and template library](https://github.com/cloudschoolai/code): Scripts for Windows Server, Hyper-V, Active Directory and SQL Server, starter templates for PowerShell, Python, C#, Bicep, ARM, Terraform and Pulumi, and Python notes for machine learning. It also holds the source of this website.
+- [AI Augmented Administration (AAA)](https://github.com/cloudschoolai/udemy-free-course-AAA-framework): Files for the free Udemy course on using AI skills, AI employees, MCP and agents safely in IT operations: three labs with made-up data, ready-to-use skills, a small team of agents, checklists and quizzes.
+- [Active Directory operations with DevOps and AI, part 1](https://github.com/cloudschoolai/udemy-activedirectory-part1): Companion files for the Udemy course: cheatsheets for deployment, protocols, Group Policy and daily operations, the lab setup runbook, and AI skills for Active Directory work.
+- [Early CloudSchool website](https://github.com/cloudschoolai/cloudschoolai.github.io): An early home page and documentation templates, made for GitHub Pages. The current website is cloudschool.ai.
+
 ## Code Academy
 - [01 How code is written](https://code.cloudschool.ai/academy/how-code-is-written/): Text editors, IDEs, AI-first editors and terminal agents: what each one is for and how to choose.
 - [02 How code is built](https://code.cloudschool.ai/academy/how-code-is-built/): Assemblers, compilers and interpreters, low-level and high-level languages, system and application software.
