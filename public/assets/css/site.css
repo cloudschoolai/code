@@ -120,3 +120,10 @@ pre .copy-code:hover { background: var(--cs-slate-700); }
 .link-button { background: none; border: 0; padding: 0; font: inherit; color: var(--cs-link); text-decoration: underline; cursor: pointer; }
 /* On phones the menu takes several rows, so it scrolls away instead of covering the page. */
 @media (max-width: 700px) { .site-header { position: static; } .header-row { padding-top: 12px; padding-bottom: 12px; } .theme-toggle { margin-left: auto; } .site-nav { order: 1; } }
+
+/* Narrow screens: the theme button stays beside the logo and the menu gets its own row. */
+@media (max-width: 1000px) {
+  .header-row { gap: 4px 12px; padding-top: 10px; padding-bottom: 10px; }
+  .theme-toggle { margin-left: auto; }
+  .site-nav { order: 3; width: 100%; margin-left: 0; }
+}
