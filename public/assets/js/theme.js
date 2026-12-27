@@ -2,6 +2,7 @@
    Loaded in <head> without defer so the theme is set before the first paint. No inline scripts (CSP). */
 (function () {
   var root = document.documentElement;
+  var copy = root.lang === "el" ? ["Αντιγραφή", "Αντιγράφηκε"] : ["Copy", "Copied"];
   var saved = null;
   try { saved = localStorage.getItem("csai-theme"); } catch (e) {}
   var dark = saved ? saved === "dark" : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
@@ -20,11 +21,11 @@
       var b = document.createElement("button");
       b.type = "button";
       b.className = "copy-code";
-      b.textContent = "Copy";
+      b.textContent = copy[0];
       b.addEventListener("click", function () {
         navigator.clipboard.writeText(code.innerText).then(function () {
-          b.textContent = "Copied";
-          setTimeout(function () { b.textContent = "Copy"; }, 1500);
+          b.textContent = copy[1];
+          setTimeout(function () { b.textContent = copy[0]; }, 1500);
         });
       });
       code.parentNode.appendChild(b);

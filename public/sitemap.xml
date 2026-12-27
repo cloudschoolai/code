@@ -1,14 +1,157 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://code.cloudschool.ai/</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://code.cloudschool.ai/markup/</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://code.cloudschool.ai/scripting/</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://code.cloudschool.ai/imperative/</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://code.cloudschool.ai/declarative/</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://code.cloudschool.ai/github/</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://code.cloudschool.ai/academy/</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://code.cloudschool.ai/academy/how-code-is-written/</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://code.cloudschool.ai/academy/how-code-is-built/</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://code.cloudschool.ai/academy/history-of-code/</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://code.cloudschool.ai/academy/code-review-with-git/</loc><lastmod>2026-12-26</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://code.cloudschool.ai/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://code.cloudschool.ai/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://code.cloudschool.ai/el/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://code.cloudschool.ai/"/>
+  </url>
+  <url>
+    <loc>https://code.cloudschool.ai/markup/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://code.cloudschool.ai/markup/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://code.cloudschool.ai/el/markup/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://code.cloudschool.ai/markup/"/>
+  </url>
+  <url>
+    <loc>https://code.cloudschool.ai/scripting/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://code.cloudschool.ai/scripting/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://code.cloudschool.ai/el/scripting/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://code.cloudschool.ai/scripting/"/>
+  </url>
+  <url>
+    <loc>https://code.cloudschool.ai/imperative/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://code.cloudschool.ai/imperative/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://code.cloudschool.ai/el/imperative/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://code.cloudschool.ai/imperative/"/>
+  </url>
+  <url>
+    <loc>https://code.cloudschool.ai/declarative/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://code.cloudschool.ai/declarative/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://code.cloudschool.ai/el/declarative/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://code.cloudschool.ai/declarative/"/>
+  </url>
+  <url>
+    <loc>https://code.cloudschool.ai/github/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://code.cloudschool.ai/github/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://code.cloudschool.ai/el/github/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://code.cloudschool.ai/github/"/>
+  </url>
+  <url>
+    <loc>https://code.cloudschool.ai/academy/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://code.cloudschool.ai/academy/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://code.cloudschool.ai/el/academy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://code.cloudschool.ai/academy/"/>
+  </url>
+  <url>
+    <loc>https://code.cloudschool.ai/academy/how-code-is-written/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://code.cloudschool.ai/academy/how-code-is-written/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://code.cloudschool.ai/el/academy/how-code-is-written/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://code.cloudschool.ai/academy/how-code-is-written/"/>
+  </url>
+  <url>
+    <loc>https://code.cloudschool.ai/academy/how-code-is-built/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://code.cloudschool.ai/academy/how-code-is-built/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://code.cloudschool.ai/el/academy/how-code-is-built/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://code.cloudschool.ai/academy/how-code-is-built/"/>
+  </url>
+  <url>
+    <loc>https://code.cloudschool.ai/academy/history-of-code/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://code.cloudschool.ai/academy/history-of-code/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://code.cloudschool.ai/el/academy/history-of-code/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://code.cloudschool.ai/academy/history-of-code/"/>
+  </url>
+  <url>
+    <loc>https://code.cloudschool.ai/academy/code-review-with-git/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://code.cloudschool.ai/academy/code-review-with-git/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://code.cloudschool.ai/el/academy/code-review-with-git/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://code.cloudschool.ai/academy/code-review-with-git/"/>
+  </url>
+  <url>
+    <loc>https://code.cloudschool.ai/el/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://code.cloudschool.ai/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://code.cloudschool.ai/el/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://code.cloudschool.ai/"/>
+  </url>
+  <url>
+    <loc>https://code.cloudschool.ai/el/markup/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://code.cloudschool.ai/markup/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://code.cloudschool.ai/el/markup/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://code.cloudschool.ai/markup/"/>
+  </url>
+  <url>
+    <loc>https://code.cloudschool.ai/el/scripting/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://code.cloudschool.ai/scripting/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://code.cloudschool.ai/el/scripting/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://code.cloudschool.ai/scripting/"/>
+  </url>
+  <url>
+    <loc>https://code.cloudschool.ai/el/imperative/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://code.cloudschool.ai/imperative/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://code.cloudschool.ai/el/imperative/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://code.cloudschool.ai/imperative/"/>
+  </url>
+  <url>
+    <loc>https://code.cloudschool.ai/el/declarative/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://code.cloudschool.ai/declarative/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://code.cloudschool.ai/el/declarative/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://code.cloudschool.ai/declarative/"/>
+  </url>
+  <url>
+    <loc>https://code.cloudschool.ai/el/github/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://code.cloudschool.ai/github/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://code.cloudschool.ai/el/github/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://code.cloudschool.ai/github/"/>
+  </url>
+  <url>
+    <loc>https://code.cloudschool.ai/el/academy/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://code.cloudschool.ai/academy/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://code.cloudschool.ai/el/academy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://code.cloudschool.ai/academy/"/>
+  </url>
+  <url>
+    <loc>https://code.cloudschool.ai/el/academy/how-code-is-written/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://code.cloudschool.ai/academy/how-code-is-written/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://code.cloudschool.ai/el/academy/how-code-is-written/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://code.cloudschool.ai/academy/how-code-is-written/"/>
+  </url>
+  <url>
+    <loc>https://code.cloudschool.ai/el/academy/how-code-is-built/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://code.cloudschool.ai/academy/how-code-is-built/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://code.cloudschool.ai/el/academy/how-code-is-built/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://code.cloudschool.ai/academy/how-code-is-built/"/>
+  </url>
+  <url>
+    <loc>https://code.cloudschool.ai/el/academy/history-of-code/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://code.cloudschool.ai/academy/history-of-code/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://code.cloudschool.ai/el/academy/history-of-code/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://code.cloudschool.ai/academy/history-of-code/"/>
+  </url>
+  <url>
+    <loc>https://code.cloudschool.ai/el/academy/code-review-with-git/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://code.cloudschool.ai/academy/code-review-with-git/"/>
+    <xhtml:link rel="alternate" hreflang="el" href="https://code.cloudschool.ai/el/academy/code-review-with-git/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://code.cloudschool.ai/academy/code-review-with-git/"/>
+  </url>
 </urlset>

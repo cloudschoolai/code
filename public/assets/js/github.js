@@ -11,6 +11,7 @@
       return { el: li, kind: li.dataset.kind, text: fold(li.textContent + " " + head) + " " + li.textContent.toLowerCase() };
     }) };
   });
+  var el = document.documentElement.lang === "el", of = el ? " από " : " of ", files = el ? " αρχεία" : " files";
   var total = groups.reduce(function (n, g) { return n + g.items.length; }, 0);
 
   function apply() {
@@ -26,7 +27,7 @@
       g.el.hidden = !here;
       shown += here;
     });
-    count.textContent = shown === total ? total + " files" : shown + " of " + total + " files";
+    count.textContent = (shown === total ? total : shown + of + total) + files;
     none.hidden = shown > 0;
     var p = new URLSearchParams();
     if (q.value.trim()) p.set("q", q.value.trim());
