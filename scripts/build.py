@@ -22,6 +22,7 @@ import html
 import json
 import os
 import re
+import subprocess
 import sys
 import zipfile
 
@@ -34,6 +35,8 @@ TODAY = dt.date.today()
 
 BRAND_RE = re.compile(r"<!-- CSAI-BRAND:START.*?<!-- CSAI-BRAND:END -->\n?", re.S)
 NET_RE = re.compile(r"<!-- CSAI-NETWORK:START.*?<!-- CSAI-NETWORK:END -->\n?", re.S)
+# What i18n/greek.py adds to the English pages: the EN/EL switch and the hreflang links
+GREEK_RE = re.compile(r'<!-- CSAI-LANG:START -->.*?<!-- CSAI-LANG:END -->|\n[ \t]*<link rel="alternate" hreflang="[^>]*>', re.S)
 
 
 def e(s):
@@ -48,7 +51,7 @@ def read(path):
 def write(path, text):
     """Write the file and tell whether its content is new."""
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    if os.path.exists(path) and read(path) == text:
+    if os.path.exists(path) and GREEK_RE.sub("", read(path)) == text:
         return False
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(text)
@@ -208,7 +211,7 @@ def main():
     provider = {"@type": "Organization", "name": "CloudSchool.ai", "url": "https://cloudschool.ai"}
     urls = []
     old_map = os.path.join(PUB, "sitemap.xml")
-    lastmod = dict(re.findall(r"<loc>https://[^/]+(/[^<]*)</loc><lastmod>([^<]+)", read(old_map))) if os.path.exists(old_map) else {}
+    lastmod = dict(re.findall(r"<loc>https://[^/]+(/[^<]*)</loc>\s*<lastmod>([^<]+)", read(old_map))) if os.path.exists(old_map) else {}
 
     def publish(path, text):
         """Write one page and list it in the sitemap. An unchanged page keeps its date."""
@@ -366,6 +369,8 @@ def main():
         llms += ["", "## Related CloudSchool sites"] + [f"- [{r[0]}]({r[1]}): {r[2]}" for r in site["related"]]
     write(os.path.join(PUB, "llms.txt"), "\n".join(llms) + "\n")
     print(f"built {len(urls)} pages for {dom}")
+    # Greek pages (/el/) from i18n/el.json. "allow_missing" there: a new repository or file keeps its English text.
+    subprocess.run([sys.executable, os.path.join(ROOT, "i18n", "greek.py")], check=True)
 
 
 if __name__ == "__main__":

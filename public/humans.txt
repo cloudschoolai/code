@@ -19,7 +19,7 @@
 /* SITE */
   This site: https://code.cloudschool.ai
   Place in the network: CloudSchool.ai > Sitemap > Code
-  Language: English
+  Language: English and Greek
   Standards: HTML5, CSS3, Schema.org, llms.txt, security.txt (RFC 9116), IndexNow
-  Brand: https://brand.cloudschool.ai (Inter, JetBrains Mono)
+  Brand fonts: Inter, JetBrains Mono
   Terms: https://cloudschool.ai/terms

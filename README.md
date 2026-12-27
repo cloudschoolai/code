@@ -35,3 +35,4 @@ Files without an entry in `site/github.json` show their file name as title. To u
 Edit, then run `python3 scripts/build.py` and commit `public/` too. The network bar, `public/brand/` and the
 CSAI-BRAND block come from cloudschoolai/sitemap `network/build.py`.
 Deployed on push to main by Cloudflare Workers Builds (`npx wrangler deploy`).
+- Greek version (`/el/`): the Greek texts are in `i18n/el.json` (English text to Greek text). The build runs `i18n/greek.py`, writes `public/el/` and stops when an English text has no Greek. Technical terms stay in English. Master copy of the script: `network/greek.py` in `cloudschoolai/sitemap`.
