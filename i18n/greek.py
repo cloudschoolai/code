@@ -33,8 +33,10 @@ MONTHS = dict(zip("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(),
                   "Ιαν Φεβ Μαρ Απρ Μαΐ Ιουν Ιουλ Αυγ Σεπ Οκτ Νοε Δεκ".split()))
 # Sites whose pages have the same path under /el/: Greek pages link to the Greek page there.
 GREEK_SITES = ("gateway", "rag", "llm", "agents", "edge", "courses", "books", "aifundamentals",
-               "blueteam", "redteam", "cloud-native", "ai-native", "quantum", "cybersecurity", "responsible", "move", "migrate", "models", "certifications", "scripts", "developers", "iac-azure")
-GREEK_HOME = ("academy", "blog")  # only the home page has a Greek version
+               "blueteam", "redteam", "cloud-native", "ai-native", "quantum", "cybersecurity", "responsible", "move", "migrate", "models", "certifications", "scripts", "developers", "iac-azure",
+               "cloud", "iac", "ai", "infrastructure", "dev", "academy",
+               "compute", "storage", "networking", "os", "windows", "linux", "ad", "gpo", "blockchain", "ml", "updates", "deepweb", "skill-editor", "mcp", "code", "prompts", "employees", "learn")
+GREEK_HOME = ("blog", "mobile")  # only the home page has a Greek version
 INLINE = {"a", "strong", "em", "b", "i", "code", "span", "kbd", "small", "sup", "sub", "abbr", "mark", "u", "s",
           "br", "img", "wbr", "svg", "time", "q", "cite", "var", "samp"}
 VOID = {"br", "img", "wbr"}
@@ -46,7 +48,8 @@ HREFLANG = re.compile(r'\n[ \t]*<link rel="alternate" hreflang="[^>]*>')
 CANONICAL = re.compile(r'([ \t]*)<link rel="canonical" href="([^"]+)">')
 # Where the EN/EL switch goes: after the first of these that the page has.
 SWITCH_AFTER = (re.compile(r'<div class="nav-tools">'),
-                re.compile(r'<header.*?<a href="(?:/el)?/academy/?"[^>]*>[^<]*</a>', re.S))
+                re.compile(r'<header.*?<a href="(?:/el)?/academy/?"[^>]*>[^<]*</a>', re.S),
+                re.compile(r'<nav\b(?:(?!</nav>).)*?<a href="(?:/el)?/academy/?"[^>]*>[^<]*</a>', re.S))
 TOKEN = re.compile(r"<!--.*?-->|<(script|style|pre|textarea|svg)\b.*?</\1>|<[^>]+>|[^<]+", re.S)
 LETTERS = re.compile(r"[A-Za-z]")
 ATTR = re.compile(r'(\s(?:aria-label|title|alt|placeholder|data-label)=")([^"]*)(")')
@@ -210,7 +213,8 @@ class Site:
                 src = src[:m.end()] + self.switch(page, lang) + src[m.end():]
                 break
         else:
-            sys.exit(f"{page}: no place for the EN/EL switch")
+            if page != "404.html":  # some sites have a plain 404 page without a header
+                sys.exit(f"{page}: no place for the EN/EL switch")
 
         def alternates(m):
             en = m.group(2).replace(self.base + "/el", self.base, 1)

@@ -54,5 +54,5 @@
 .csai-lang a, .csai-lang span { display: inline-flex; align-items: center; min-height: 36px; padding: 0 10px; color: #cbd5e1; text-decoration: none; }
 .csai-lang a:hover, .csai-lang [aria-current] { color: #fff; background: #0670d2; text-decoration: none; }
 .csai-lang a:focus-visible { outline: 2px solid #38bdf8; outline-offset: -2px; }
-@media (max-width: 480px) { .csai-lang { margin: 0 4px; } .csai-lang a, .csai-lang span { padding: 0 8px; } header:has(.csai-lang) .csai-lockup__topic { display: none; } }
+@media (max-width: 480px) { .csai-lang { margin: 0 4px; } .csai-lang a, .csai-lang span { padding: 0 8px; } :is(header, nav):has(.csai-lang) .csai-lockup__topic { display: none; } }
 @media print { .csai-lang { display: none; } }
