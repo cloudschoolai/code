@@ -22,13 +22,14 @@ Static site, no backend. Only `public/` is served.
 ```
 site/site.json            SEO text, navigation, the four language categories
 site/lessons/NN-slug.html academy lessons (first line is a JSON comment)
-site/github.json          titles and descriptions for the /github/ section (all public repositories)
+site/github.json          titles and descriptions for the /github/ section (public repositories)
 site/github-repos.json    the repositories and files as GitHub lists them, written by --refresh-github
 public/snippets/          the downloadable files, shown on the category pages
 scripts/build.py          writes public/: pages, 404, sitemap.xml, llms.txt and the snippets zip
 ```
 
 The GitHub section updates itself on every deploy: new public repositories appear, archived and removed ones go.
+Names in `skip_repos` or starting with a `skip_prefixes` entry in `site/github.json` never appear.
 Files without an entry in `site/github.json` show their file name as title. To update the saved list by hand, run
 `python3 scripts/build.py --refresh-github`. It never signs in to GitHub, so it can't see private repositories.
 

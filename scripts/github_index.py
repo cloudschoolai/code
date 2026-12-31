@@ -52,7 +52,7 @@ def refresh(cfg, saved):
         old = {r["name"]: r for r in saved}
         out = []
         for r in found:
-            if r["private"] or r["archived"] or r["fork"] or r["name"] in cfg["skip_repos"]:
+            if r["private"] or r["archived"] or r["fork"] or not listed(cfg, r["name"]):
                 continue
             item = {"name": r["name"], "description": r["description"] or "", "branch": r["default_branch"],
                     "license": (r["license"] or {}).get("spdx_id") or "", "updated": r["pushed_at"][:10], "files": []}
@@ -69,6 +69,11 @@ def refresh(cfg, saved):
         return saved
     print(f"github: {len(out)} public repositories")
     return sorted(out, key=lambda r: r["name"].lower())
+
+
+def listed(cfg, name):
+    """False for repositories that stay off the page even while they are public, such as course files."""
+    return name not in cfg["skip_repos"] and not name.lower().startswith(tuple(cfg["skip_prefixes"]))
 
 
 def wanted(cfg, repo, path, size):
@@ -100,7 +105,7 @@ def load(cfg, repos):
     """Repositories in the order of github.json, new ones last, with everything the page needs."""
     order = list(cfg["repos"])
     out = []
-    for r in sorted(repos, key=lambda r: (order.index(r["name"]) if r["name"] in order else len(order), r["name"].lower())):
+    for r in sorted((r for r in repos if listed(cfg, r["name"])), key=lambda r: (order.index(r["name"]) if r["name"] in order else len(order), r["name"].lower())):
         meta = cfg["repos"].get(r["name"], {})
         url = f"https://github.com/{cfg['account']}/{r['name']}"
         blob = f"{url}/blob/{urllib.parse.quote(r['branch'])}/"
@@ -146,7 +151,7 @@ def body(cfg, repos):
 <div class="grid cards repo-cards">{cards}</div>
 <h2 id="files">Find a file</h2>
 <div class="file-search" role="search" hidden>
-<label class="grow">Search<input type="search" id="file-q" autocomplete="off" placeholder="For example: permissions, index, skill"></label>
+<label class="grow">Search<input type="search" id="file-q" autocomplete="off" placeholder="For example: permissions, index, template"></label>
 <label>Type<select id="file-kind"><option value="">All types</option>{options}</select></label>
 <label>Repository<select id="file-repo"><option value="">All repositories</option>{repo_options}</select></label>
 </div>
