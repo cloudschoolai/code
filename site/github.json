@@ -1,8 +1,9 @@
 {
   "account": "cloudschoolai",
-  "title": "CloudSchool on GitHub: scripts, AI skills, labs and templates",
-  "description": "Search every public CloudSchool repository on GitHub in one place: PowerShell, SQL, Python and infrastructure as code templates, plus AI skills, labs and cheatsheets from our courses.",
+  "title": "CloudSchool on GitHub: scripts, notes and templates",
+  "description": "Search the CloudSchool script library on GitHub in one place: PowerShell, SQL, Python and Bash scripts, machine learning notes, and templates for Bicep, ARM, Terraform and Pulumi.",
   "skip_repos": [".github"],
+  "skip_prefixes": ["udemy-"],
   "skip_names": ["README.md", "readme.md", "LICENSE", "SECURITY.md", "CLAUDE.md", "AGENTS.md", "package.json", "wrangler.jsonc"],
   "min_bytes": 100,
   "repos": {
@@ -10,16 +11,6 @@
       "title": "Script and template library",
       "summary": "Scripts for Windows Server, Hyper-V, Active Directory and SQL Server, starter templates for PowerShell, Python, C#, Bicep, ARM, Terraform and Pulumi, and Python notes for machine learning. It also holds the source of this website.",
       "skip": ["public/", "site/", "scripts/", "powershell/windows-server/pslogging/"]
-    },
-    "udemy-free-course-AAA-framework": {
-      "title": "AI Augmented Administration (AAA)",
-      "summary": "Files for the free Udemy course on using AI skills, AI employees, MCP and agents safely in IT operations: three labs with made-up data, ready-to-use skills, a small team of agents, checklists and quizzes.",
-      "skip": ["labs/lab-03/aaa-lab3/run-log.md"]
-    },
-    "udemy-activedirectory-part1": {
-      "title": "Active Directory operations with DevOps and AI, part 1",
-      "summary": "Companion files for the Udemy course: cheatsheets for deployment, protocols, Group Policy and daily operations, the lab setup runbook, and AI skills for Active Directory work.",
-      "skip": []
     },
     "cloudschoolai.github.io": {
       "title": "Early CloudSchool website",
@@ -70,47 +61,6 @@
     "code/sql/optimization/kill-sleeping-processes.sql": ["End sleeping processes", "Ends sessions that have slept for 48 hours or more. Review the list before you run it."],
     "code/sql/optimization/one-off-script.sql": ["One-off database settings", "Statistics, parallelism and parameterization settings, with notes on regular jobs."],
     "code/sql/optimization/rebuild-indexes-table.sql": ["Rebuild the indexes of one table", "A single command with fill factor and sort options."],
-    "code/sql/optimization/rebuild-indexes.sql": ["Rebuild or reorganize indexes", "Works through fragmented indexes above a limit you set."],
-
-    "udemy-free-course-AAA-framework/agents/orchestrator-prompt.md": ["Orchestrator prompt", "Leads three agents through one investigation, step by step."],
-    "udemy-free-course-AAA-framework/agents/safety-reviewer.md": ["Safety reviewer agent", "Challenges the evidence, dry run and rollback before a person sees the change."],
-    "udemy-free-course-AAA-framework/agents/script-drafter.md": ["Script drafter agent", "Writes a PowerShell change as a dry run, with a rollback step."],
-    "udemy-free-course-AAA-framework/agents/triage-analyst.md": ["Triage analyst agent", "Finds what is wrong in exported reports and logs, read-only."],
-    "udemy-free-course-AAA-framework/downloads/30-day-aaa-roadmap.pdf": ["30-day AAA roadmap", "A one-month plan to start with AI Augmented Administration."],
-    "udemy-free-course-AAA-framework/downloads/aaa-cheatsheet.pdf": ["AAA cheatsheet", "The course on paper, to keep next to you."],
-    "udemy-free-course-AAA-framework/downloads/ai-employee-charter-template.pdf": ["AI employee charter (PDF)", "Template for the role, limits and owner of an AI employee."],
-    "udemy-free-course-AAA-framework/downloads/ai-skill-template.pdf": ["AI skill template (PDF)", "The seven parts of a good skill."],
-    "udemy-free-course-AAA-framework/downloads/context-engineering-prompt-template.pdf": ["Context engineering prompt template", "A form for giving an AI assistant the right context."],
-    "udemy-free-course-AAA-framework/downloads/mcp-safety-checklist.pdf": ["MCP safety checklist", "What to check before you connect an MCP server."],
-    "udemy-free-course-AAA-framework/downloads/responsible-ai-guardrails-checklist.pdf": ["Responsible AI guardrails checklist", "Limits to agree on before AI helps with operations."],
-    "udemy-free-course-AAA-framework/labs/lab-01-write-your-first-skill.md": ["Lab 1: write your first AI skill", "Write, test and fix a disk space report skill in 20 to 30 minutes."],
-    "udemy-free-course-AAA-framework/labs/lab-02-build-an-ai-employee.md": ["Lab 2: build an AI employee", "Turn a charter and two skills into an assistant that stays in scope."],
-    "udemy-free-course-AAA-framework/labs/lab-03-guarded-agent-run-over-mcp.md": ["Lab 3: a guarded agent run over MCP", "Let an agent investigate one folder, and approve only a written proposal."],
-    "udemy-free-course-AAA-framework/labs/lab-01/sample-data/app-server-events.csv": ["Sample application server events", "Made-up event log for Lab 1."],
-    "udemy-free-course-AAA-framework/labs/lab-01/sample-data/disk-usage-weekly.csv": ["Sample weekly disk usage", "Made-up disk data for Lab 1."],
-    "udemy-free-course-AAA-framework/labs/lab-01/skill-template/SKILL.md": ["AI skill template", "An empty SKILL.md in seven parts, with instructions in comments."],
-    "udemy-free-course-AAA-framework/labs/lab-01/skills/disk-space-report/SKILL.md": ["Disk space report skill", "Turns a CSV export into a weekly report for Windows file servers."],
-    "udemy-free-course-AAA-framework/labs/lab-01/skills/windows-event-triage/SKILL.md": ["Windows event triage skill", "Ranks the problems in an exported event log and suggests safe next checks."],
-    "udemy-free-course-AAA-framework/labs/lab-02/charter/ai-employee-charter-template.md": ["AI employee charter template", "Role, limits and accountable owner, ready to paste into your assistant.", "AI skills and agents"],
-    "udemy-free-course-AAA-framework/labs/lab-02/charter/winserver-ops-charter.md": ["WinServer Ops charter", "A finished example for a file server assistant.", "AI skills and agents"],
-    "udemy-free-course-AAA-framework/labs/lab-03/aaa-lab3/disk-report.csv": ["Sample disk report", "Made-up disk data for Lab 3."],
-    "udemy-free-course-AAA-framework/labs/lab-03/aaa-lab3/eventlog-fs02.csv": ["Sample event log for FS02", "Made-up system and application events for Lab 3."],
-    "udemy-free-course-AAA-framework/labs/lab-03/aaa-lab3/services-report.csv": ["Sample services report", "Made-up service status of three file servers for Lab 3."],
-    "udemy-free-course-AAA-framework/labs/lab-03/aaa-lab3/skills/service-health-check/SKILL.md": ["Service health check skill", "Investigates Windows services and writes a change proposal for approval."],
-    "udemy-free-course-AAA-framework/labs/lab-03/mcp-config/claude_desktop_config.linux.json": ["Claude Desktop MCP configuration, Linux", "Gives the assistant access to one lab folder only."],
-    "udemy-free-course-AAA-framework/labs/lab-03/mcp-config/claude_desktop_config.macos.json": ["Claude Desktop MCP configuration, macOS", "Gives the assistant access to one lab folder only."],
-    "udemy-free-course-AAA-framework/labs/lab-03/mcp-config/claude_desktop_config.windows.json": ["Claude Desktop MCP configuration, Windows", "Gives the assistant access to one lab folder only."],
-    "udemy-free-course-AAA-framework/self-check/quizzes.md": ["Self-check quizzes", "The course quizzes, with an explanation for every answer."],
-    "udemy-free-course-AAA-framework/self-check/role-play.md": ["Role play: convince a cautious manager", "Practise the pitch for your first AI employee with an AI assistant."],
-
-    "udemy-activedirectory-part1/cheatsheets/ad-day-to-day-operations-and-dr-cheatsheet.md": ["AD daily operations and recovery cheatsheet", "Accounts, lockouts, moving roles, backup and restore."],
-    "udemy-activedirectory-part1/cheatsheets/ad-deployment-and-health-cheatsheet.md": ["AD deployment and health cheatsheet", "Prepare, promote and verify a domain controller."],
-    "udemy-activedirectory-part1/cheatsheets/ad-protocols-and-pki-cheatsheet.md": ["AD protocols and PKI cheatsheet", "Quick checks for LDAP, DNS, DHCP, time and certificates."],
-    "udemy-activedirectory-part1/cheatsheets/enterprise-iam-atlas-guide.md": ["Enterprise IAM atlas guide", "What identity does and where Active Directory fits, on one page."],
-    "udemy-activedirectory-part1/cheatsheets/gpo-operations-and-troubleshooting-cheatsheet.md": ["Group Policy cheatsheet", "Processing order, commands and a short path for troubleshooting."],
-    "udemy-activedirectory-part1/runbooks/lab-setup.md": ["Lab setup runbook", "Prepare one Ubuntu machine that builds the rest of the lab."],
-    "udemy-activedirectory-part1/skills/ad-health-audit.md": ["AD health audit skill", "Turns dcdiag and repadmin output into a ranked report, read-only."],
-    "udemy-activedirectory-part1/skills/gpo-analyzer.md": ["Group Policy analyzer skill", "Explains why a policy did or did not apply, read-only."],
-    "udemy-activedirectory-part1/skills/powershell-safe-gen.md": ["Safe PowerShell generator skill", "Drafts scripts with a dry run and a rollback for you to review."]
+    "code/sql/optimization/rebuild-indexes.sql": ["Rebuild or reorganize indexes", "Works through fragmented indexes above a limit you set."]
   }
 }

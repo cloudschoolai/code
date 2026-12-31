@@ -28,8 +28,6 @@
 ## GitHub repositories
 - [Searchable list of all files](https://code.cloudschool.ai/github/)
 - [Script and template library](https://github.com/cloudschoolai/code): Scripts for Windows Server, Hyper-V, Active Directory and SQL Server, starter templates for PowerShell, Python, C#, Bicep, ARM, Terraform and Pulumi, and Python notes for machine learning. It also holds the source of this website.
-- [AI Augmented Administration (AAA)](https://github.com/cloudschoolai/udemy-free-course-AAA-framework): Files for the free Udemy course on using AI skills, AI employees, MCP and agents safely in IT operations: three labs with made-up data, ready-to-use skills, a small team of agents, checklists and quizzes.
-- [Active Directory operations with DevOps and AI, part 1](https://github.com/cloudschoolai/udemy-activedirectory-part1): Companion files for the Udemy course: cheatsheets for deployment, protocols, Group Policy and daily operations, the lab setup runbook, and AI skills for Active Directory work.
 - [Early CloudSchool website](https://github.com/cloudschoolai/cloudschoolai.github.io): An early home page and documentation templates, made for GitHub Pages. The current website is cloudschool.ai.
 
 ## Code Academy
@@ -42,7 +40,7 @@
 - [Code: languages, snippets και πώς φτιάχνεται το software | CloudSchool.ai](https://code.cloudschool.ai/el/): Ένας σύντομος, πρακτικός οδηγός για τον κώδικα: markup, scripting, imperative και declarative languages με μικρά snippets για λήψη, πώς γράφεται και γίνεται build ο κώδικας, η ιστορία του, και πώς οι AI assistants και το Git άλλαξαν το code review.
 - [Code Academy | CloudSchool Code | CloudSchool.ai](https://code.cloudschool.ai/el/academy/): Τέσσερα σύντομα μαθήματα: οι editors όπου γράφεται ο κώδικας, πώς ο source code γίνεται πρόγραμμα που τρέχει, πώς εξελίχθηκαν οι languages από τις διάτρητες κάρτες στους AI assistants, και πώς οι ομάδες κάνουν review με Git και GitHub.
 - [Declarative languages: Ansible, JSON, YAML, Azure Bicep και ARM, Terraform | CloudSchool.ai](https://code.cloudschool.ai/el/declarative/): Περιγράφετε το αποτέλεσμα που θέλετε, και ένα εργαλείο βρίσκει τα βήματα. Είναι η βάση του infrastructure as code.
-- [Το CloudSchool στο GitHub: scripts, labs και AI skills | CloudSchool.ai](https://code.cloudschool.ai/el/github/): Αναζητήστε σε ένα σημείο κάθε public CloudSchool repository στο GitHub: PowerShell, SQL, Python και infrastructure as code templates, μαζί με AI skills, labs και cheatsheets από τα μαθήματά μας.
+- [Το CloudSchool στο GitHub: scripts και templates | CloudSchool.ai](https://code.cloudschool.ai/el/github/): Αναζητήστε σε ένα σημείο τη CloudSchool script library στο GitHub: PowerShell, SQL, Python και Bash scripts, σημειώσεις για machine learning, και templates για Bicep, ARM, Terraform και Pulumi.
 - [Imperative languages: Python, .NET C#, Q#, JavaScript | CloudSchool.ai](https://code.cloudschool.ai/el/imperative/): Γράφετε τα βήματα με τη σειρά, και ο υπολογιστής τα ακολουθεί. Έτσι φτιάχνονται οι περισσότερες εφαρμογές.
 - [Markup languages: Markdown (.md) | CloudSchool.ai](https://code.cloudschool.ai/el/markup/): Κείμενο με ελαφριές σημειώσεις που περιγράφουν δομή: αυτό είναι heading, αυτό είναι link.
 - [Scripting languages: PowerShell, Bash, Python | CloudSchool.ai](https://code.cloudschool.ai/el/scripting/): Σύντομα προγράμματα που τα εκτελεί απευθείας ένας interpreter. Τα καθημερινά εργαλεία των administrators και των DevOps engineers.

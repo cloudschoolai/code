@@ -258,8 +258,8 @@ def main():
 {cards}
 </div></section>
 <section class="section"><div class="container">
-<h2 id="github">Longer scripts, labs and AI skills on GitHub</h2>
-<p>The snippets here are short on purpose. Our public GitHub repositories hold the rest: PowerShell for Windows Server, SQL Server queries, templates for Bicep and Terraform, and the labs, cheatsheets and AI skills from our courses. {n_files} files, in one searchable list.</p>
+<h2 id="github">Longer scripts and templates on GitHub</h2>
+<p>The snippets here are short on purpose. Our public GitHub repositories hold the rest: PowerShell for Windows Server, SQL Server queries, Python notes, and templates for Bicep and Terraform. {n_files} files, in one searchable list.</p>
 <p class="actions"><a class="button button-secondary" href="/github/">Search our GitHub files</a></p>
 <h2 id="safely">Run snippets safely</h2>
 <p>Read a script before you run it, and try it on a test machine first. The Bicep, ARM and Terraform examples create a real storage account that may cost a little, so delete it when you finish.</p>
@@ -286,7 +286,7 @@ def main():
               body=category_body(c, cats[i - 1] if i else None, cats[i + 1] if i + 1 < len(cats) else None), jsonld=ld))
 
     # GitHub section
-    publish("/github/", page(site, brand, net, title="CloudSchool on GitHub: scripts, labs and AI skills | CloudSchool.ai",
+    publish("/github/", page(site, brand, net, title="CloudSchool on GitHub: scripts and templates | CloudSchool.ai",
             desc=gh["description"], path="/github/", crumbs=[(site["topic"], "/"), ("GitHub", None)],
             body=github_index.body(gh, repos), jsonld=github_index.jsonld(gh, repos, f"https://{dom}/github/"),
             script="/assets/js/github.js"))
