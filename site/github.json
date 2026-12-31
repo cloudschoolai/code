@@ -10,7 +10,7 @@
     "code": {
       "title": "Script and template library",
       "summary": "Scripts for Windows Server, Hyper-V, Active Directory and SQL Server, starter templates for PowerShell, Python, C#, Bicep, ARM, Terraform and Pulumi, and Python notes for machine learning. It also holds the source of this website.",
-      "skip": ["public/", "site/", "scripts/", "powershell/windows-server/pslogging/"]
+      "skip": ["public/", "site/", "scripts/", "i18n/", "powershell/windows-server/pslogging/"]
     },
     "cloudschoolai.github.io": {
       "title": "Early CloudSchool website",
