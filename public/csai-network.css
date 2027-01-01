@@ -48,6 +48,7 @@
 .csai-net__brand img { display: block; height: 30px; width: auto; }
 .csai-net__brand p { margin: 0; color: #94a3b8; font-size: 13px; }
 .csai-net .csai-net__brand a:hover { text-decoration: none; }
+.csai-net .csai-net__brand p a { color: #7dd3fc; text-decoration: underline; text-underline-offset: 3px; }
 
 /* EN / EL switch in the header, written by greek.py. Its own dark chip, so it reads on light and dark headers. */
 .csai-lang { display: inline-flex; flex: none; align-items: stretch; margin: 0 8px; overflow: hidden; background: #0b1120; border: 1px solid #475569; border-radius: 8px; font: 600 14px/1 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
