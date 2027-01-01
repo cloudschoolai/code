@@ -33,7 +33,7 @@ MONTHS = dict(zip("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(),
                   "Ιαν Φεβ Μαρ Απρ Μαΐ Ιουν Ιουλ Αυγ Σεπ Οκτ Νοε Δεκ".split()))
 # Sites whose pages have the same path under /el/: Greek pages link to the Greek page there.
 GREEK_SITES = ("gateway", "rag", "llm", "agents", "edge", "courses", "books", "aifundamentals",
-               "backup", "blueteam", "redteam", "cloud-native", "ai-native", "quantum", "cybersecurity", "responsible", "move", "migrate", "models", "certifications", "scripts", "developers", "iac-azure",
+               "backup", "robotics", "sme", "language", "ai-datacenter", "disasters", "blueteam", "redteam", "cloud-native", "ai-native", "quantum", "cybersecurity", "responsible", "move", "migrate", "models", "certifications", "scripts", "developers", "iac-azure",
                "cloud", "iac", "ai", "infrastructure", "dev", "academy",
                "compute", "storage", "networking", "os", "windows", "linux", "ad", "gpo", "blockchain", "ml", "updates", "deepweb", "skill-editor", "mcp", "code", "prompts", "employees", "learn",
                "labs", "magazine", "registry", "sitemap", "glossary", "feedback", "skills", "videos")
