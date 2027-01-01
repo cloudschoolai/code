@@ -4,7 +4,7 @@
   Founder: Stefanos Evangelou
   Role: Founder, author and instructor
   Location: Greece
-  Contact: help [at] cloudschool [dot] ai (https://cloudschool.ai/#contact)
+  Contact: https://feedback.cloudschool.ai
   GitHub: https://github.com/stefanoscloud
   LinkedIn: https://linkedin.com/in/stefanoscloud
 
