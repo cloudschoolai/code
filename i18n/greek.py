@@ -33,21 +33,24 @@ MONTHS = dict(zip("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(),
                   "Ιαν Φεβ Μαρ Απρ Μαΐ Ιουν Ιουλ Αυγ Σεπ Οκτ Νοε Δεκ".split()))
 # Sites whose pages have the same path under /el/: Greek pages link to the Greek page there.
 GREEK_SITES = ("gateway", "rag", "llm", "agents", "edge", "courses", "books", "aifundamentals",
-               "blueteam", "redteam", "cloud-native", "ai-native", "quantum", "cybersecurity", "responsible", "move", "migrate", "models", "certifications", "scripts", "developers", "iac-azure",
+               "backup", "blueteam", "redteam", "cloud-native", "ai-native", "quantum", "cybersecurity", "responsible", "move", "migrate", "models", "certifications", "scripts", "developers", "iac-azure",
                "cloud", "iac", "ai", "infrastructure", "dev", "academy",
-               "compute", "storage", "networking", "os", "windows", "linux", "ad", "gpo", "blockchain", "ml", "updates", "deepweb", "skill-editor", "mcp", "code", "prompts", "employees", "learn")
+               "compute", "storage", "networking", "os", "windows", "linux", "ad", "gpo", "blockchain", "ml", "updates", "deepweb", "skill-editor", "mcp", "code", "prompts", "employees", "learn",
+               "labs", "magazine", "registry", "sitemap", "glossary", "feedback", "skills", "videos")
 GREEK_HOME = ("blog", "mobile")  # only the home page has a Greek version
 INLINE = {"a", "strong", "em", "b", "i", "code", "span", "kbd", "small", "sup", "sub", "abbr", "mark", "u", "s",
           "br", "img", "wbr", "svg", "time", "q", "cite", "var", "samp"}
 VOID = {"br", "img", "wbr"}
 SKIP_DIRS = {".git", "node_modules", ".wrangler", "brand", "assets", "el", "src", "i18n"}
+SKIP_TOP = {"assist", "email", "gsc", "health", "network"}  # folders of the sitemap repo, skipped only at the top level
 NET = re.compile(r"<!-- CSAI-NETWORK:START.*?<!-- CSAI-NETWORK:END -->", re.S)
 BRAND = re.compile(r"<!-- CSAI-BRAND:START.*?<!-- CSAI-BRAND:END -->", re.S)
 SWITCH = re.compile(r"<!-- CSAI-LANG:START -->.*?<!-- CSAI-LANG:END -->", re.S)
 HREFLANG = re.compile(r'\n[ \t]*<link rel="alternate" hreflang="[^>]*>')
 CANONICAL = re.compile(r'([ \t]*)<link rel="canonical" href="([^"]+)">')
 # Where the EN/EL switch goes: after the first of these that the page has.
-SWITCH_AFTER = (re.compile(r'<div class="nav-tools">'),
+SWITCH_AFTER = (re.compile(r'<div class="nav-tools[^"]*">'),
+                re.compile(r'<a class="nav-academy"[^>]*>[^<]*</a>'),
                 re.compile(r'<header.*?<a href="(?:/el)?/academy/?"[^>]*>[^<]*</a>', re.S),
                 re.compile(r'<nav\b(?:(?!</nav>).)*?<a href="(?:/el)?/academy/?"[^>]*>[^<]*</a>', re.S))
 TOKEN = re.compile(r"<!--.*?-->|<(script|style|pre|textarea|svg)\b.*?</\1>|<[^>]+>|[^<]+", re.S)
@@ -72,7 +75,8 @@ class Site:
 
     def find(self):
         for dp, dns, fns in os.walk(self.root):
-            dns[:] = [d for d in dns if d not in SKIP_DIRS and not d.startswith(".")]
+            dns[:] = [d for d in dns if d not in SKIP_DIRS and not d.startswith(".")
+                      and not (dp == self.root and d in SKIP_TOP)]
             for f in fns:
                 p = os.path.join(dp, f)
                 if f.endswith(".html") and not re.match(r"google[0-9a-f]+\.html$", f) \
@@ -242,7 +246,7 @@ class Site:
             elif 'property="og:url"' in t or 'name="twitter:url"' in t:
                 t = re.sub(r'(content=")([^"]*)(")', lambda q: q.group(1) + self.link(q.group(2)) + q.group(3), t)
             t = ATTR.sub(lambda q: q.group(1) + self.attr(q.group(2), f) + q.group(3), t)
-            return re.sub(r'(\shref=")([^"]*)(")', lambda q: q.group(1) + html.escape(self.link(html.unescape(q.group(2)))) + q.group(3), t)
+            return re.sub(r'(\s(?:href|action)=")([^"]*)(")', lambda q: q.group(1) + html.escape(self.link(html.unescape(q.group(2)))) + q.group(3), t)
         body = re.sub(r"<(?!!--|script|/)[^>]+>", tag, body)
         body = body.replace('<html lang="en"', '<html lang="el"', 1).replace('content="en_US"', 'content="el_GR"')
         prev = open(dest, encoding="utf-8").read() if os.path.exists(dest) else ""
