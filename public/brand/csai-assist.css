@@ -66,6 +66,7 @@
 
 .csai-a__body { flex: 1; overflow-y: auto; padding: 14px; }
 .csai-a__intro { margin: 0 0 12px; color: var(--a-muted); font-size: 14px; }
+.csai-a__notice { margin: 0 0 12px; padding: 8px 12px; border-left: 3px solid var(--a-primary); border-radius: 0 8px 8px 0; background: var(--a-soft); color: var(--a-fg); font-size: 13px; }
 .csai-a__chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; padding: 0; list-style: none; }
 .csai-a__chip { border: 1px solid var(--a-border); background: var(--a-bg); color: var(--a-fg); border-radius: 999px; padding: 6px 10px; font: 13px/1.3 inherit; font-family: inherit; cursor: pointer; text-align: left; }
 .csai-a__chip:hover { border-color: var(--a-primary); }

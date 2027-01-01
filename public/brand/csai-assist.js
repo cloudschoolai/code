@@ -46,6 +46,9 @@
       sent: 'Thanks, your question is with the CloudSchool team. We reply by e-mail.',
       sentNoMail: 'Thanks, your question is saved for the CloudSchool team. For a faster reply, e-mail help [at] cloudschool [dot] ai.',
       badEmail: 'Please check the e-mail address.', privacy: 'AI answers can be wrong. Check the linked pages.',
+      notice: 'You are using AI, not talking to a person. We keep what you type for 30 days, so please leave out personal data.',
+      humanNotice: 'We use what you send to answer you. The chat is sent too.',
+      privacyLink: 'Privacy', privacyUrl: 'https://cloudschool.ai/terms#assistant',
       examples: ['What free courses does CloudSchool offer?', 'Where do I start with RAG?', 'How do I contact CloudSchool?']
     },
     el: {
@@ -63,6 +66,9 @@
       sent: 'Ευχαριστούμε, η ερώτησή σου στάλθηκε στην ομάδα του CloudSchool. Θα σου απαντήσουμε με e-mail.',
       sentNoMail: 'Ευχαριστούμε, η ερώτησή σου καταχωρήθηκε για την ομάδα του CloudSchool. Για πιο γρήγορη απάντηση γράψε στο help [at] cloudschool [dot] ai.',
       badEmail: 'Έλεγξε τη διεύθυνση e-mail.', privacy: 'Οι απαντήσεις AI μπορεί να έχουν λάθη. Έλεγξε τις σελίδες-πηγές.',
+      notice: 'Χρησιμοποιείτε AI, δεν μιλάτε με άνθρωπο. Κρατάμε όσα γράφετε για 30 ημέρες, γι\' αυτό μη γράφετε προσωπικά δεδομένα.',
+      humanNotice: 'Χρησιμοποιούμε όσα στέλνετε για να σας απαντήσουμε. Στέλνεται και η συνομιλία.',
+      privacyLink: 'Απόρρητο', privacyUrl: 'https://cloudschool.gr/terms#assistant',
       examples: ['Τι δωρεάν μαθήματα προσφέρει το CloudSchool;', 'Από πού να ξεκινήσω με το RAG;', 'Πώς επικοινωνώ με το CloudSchool;']
     }
   }[LANG];
@@ -108,6 +114,13 @@
       ul = null; para.push(line.trim());
     });
     flush();
+  }
+
+  // Privacy lines: the words come from Legal, and cloudschool.ai/terms#assistant must say the same. Don't reword them here.
+  function notice(text) {
+    var p = el('p', 'csai-a__notice', text + ' ');
+    p.appendChild(el('a', null, T.privacyLink, { href: T.privacyUrl, target: '_blank', rel: 'noopener' }));
+    return p;
   }
 
   function post(path, body) {
@@ -165,6 +178,7 @@
 
     body = el('div', 'csai-a__body', null, { id: 'csai-a-body', role: 'tabpanel', 'aria-live': 'polite' });
     views.ask = el('div'); views.search = el('div'); views.human = el('div', null, null, { hidden: '' });
+    views.ask.appendChild(notice(T.notice));
     views.ask.appendChild(el('p', 'csai-a__intro', T.intro));
     var chips = el('ul', 'csai-a__chips');
     T.examples.forEach(function (q) {
@@ -173,6 +187,7 @@
       li.appendChild(b); chips.appendChild(li);
     });
     views.ask.appendChild(chips);
+    views.search.appendChild(notice(T.notice));
     views.search.appendChild(el('p', 'csai-a__intro', T.sintro));
     views.results = el('ul', 'csai-a__results');
     views.search.appendChild(views.results);
@@ -214,7 +229,7 @@
     var btn = el('button', 'csai-a__btn', T.submit, { type: 'submit' });
     var back = el('button', 'csai-a__btn csai-a__btn--ghost', T.back, { type: 'button' });
     back.addEventListener('click', function () { setMode('ask'); });
-    f.appendChild(status); f.appendChild(btn); f.appendChild(el('span', null, ' ')); f.appendChild(back);
+    f.appendChild(notice(T.humanNotice)); f.appendChild(status); f.appendChild(btn); f.appendChild(el('span', null, ' ')); f.appendChild(back);
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       if (msg.value.trim().length < 3) { msg.focus(); return; }
