@@ -63,14 +63,6 @@
     1019
    ],
    [
-    "powershell/script-library/permissions/activedirectory-permissions-report.ps1",
-    1990
-   ],
-   [
-    "powershell/script-library/permissions/ntfs-permissions-report.ps1",
-    473
-   ],
-   [
     "powershell/script-library/templates/OptimizedPSTemplateWithPester.ps1",
     3846
    ],
@@ -89,58 +81,6 @@
    [
     "powershell/windows-server/UninstallWindowsSoftware.ps1",
     4597
-   ],
-   [
-    "python/ML/FFmpeg/FFmpeg-snippets.py",
-    370
-   ],
-   [
-    "python/ML/datasets/CAIP-210-datasets.txt",
-    6202
-   ],
-   [
-    "python/ML/keras/keras-snippets.py",
-    2904
-   ],
-   [
-    "python/ML/librosa/librosa-snippets.py",
-    768
-   ],
-   [
-    "python/ML/matplotlib/matplotlib.py",
-    365
-   ],
-   [
-    "python/ML/numpy/numpy-snippets.py",
-    283
-   ],
-   [
-    "python/ML/pandas/pandas_snippets.py",
-    1679
-   ],
-   [
-    "python/ML/scikit-learn/scikit-learn-snippets.py",
-    14682
-   ],
-   [
-    "python/ML/scipy/scipy-snippets.py",
-    356
-   ],
-   [
-    "python/ML/skimage/skimage-snippets.py",
-    1224
-   ],
-   [
-    "python/ML/spaCy/spaCy-snippets.py",
-    571
-   ],
-   [
-    "python/ML/statsmodels/statsmodels.py",
-    2400
-   ],
-   [
-    "python/ML/yellowbrick/yellowbrick-snippets.py",
-    651
    ],
    [
     "python/sort-list.py",
@@ -181,10 +121,6 @@
    [
     "sql/optimization/rebuild-indexes-table.sql",
     149
-   ],
-   [
-    "sql/optimization/rebuild-indexes.sql",
-    2253
    ]
   ]
  }
