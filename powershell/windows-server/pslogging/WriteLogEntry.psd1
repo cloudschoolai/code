@@ -27,7 +27,7 @@ Author = 'Josh Rickard'
 CompanyName = ''
 
 # Copyright statement for this module
-Copyright = '(c) 2016 MSAdministrator. All rights reserved.'
+Copyright = '(c) 2017 Josh Rickard. MIT License, see LICENSE.'
 
 # Description of the functionality provided by this module
  Description = 'A PowerShell helper function to create and write information to a log file'

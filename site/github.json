@@ -22,7 +22,6 @@
     "code/bash/azure-cli/bicep/bicep-basic-commands.sh": ["Deploy Bicep with the Azure CLI", "The deployment commands for each scope, from resource group upwards."],
     "code/bash/docker/dockerfile": ["Dockerfile for a Node.js app", "A minimal starting point for a container image."],
     "code/csharp/templates/csharp_template.cs": ["C# class template", "A documented class with fields, properties and methods in regions."],
-    "code/csharp/visual-studio-code-snippets.cs": ["C# code snippets in Visual Studio", "Notes on the built-in snippets that write common code for you."],
     "code/iac/arm/templates/arm_template.json": ["ARM template", "A commented starting point for Azure resources in JSON."],
     "code/iac/arm/templates/arm_parameters_template.json": ["ARM parameters file", "Keeps the values apart from the ARM template, so you can reuse it."],
     "code/iac/bicep/templates/bicep_template.bicep": ["Bicep template", "A commented starting point for Azure resources in Bicep."],
