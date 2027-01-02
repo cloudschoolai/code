@@ -1,7 +1,3 @@
-#region Namespaces
-using namespace System.Management.Automation.Host
-#endregion Namespaces
-
 #region ScriptRequirements
 #requires -version 4
 #requires -Modules logging
@@ -49,7 +45,6 @@ using namespace System.Management.Automation.Host
   External PS repositories:   The script utilizes the following reposities and modules: 
     * Powershell Logging functions from https://github.com/EsOsO/Logging/wiki/Usage.   
     * Get-ActiveSessions Function: https://github.com/ThePoShWolf/Utilities/blob/master/ActiveSessions/Get-ActiveSessions.ps1
-    * Powershell menu using .NET objects: https://adamtheautomator.com/powershell-menu/ 
 
 .EXAMPLE
   RunWeeklyMaintenance.ps1 DemoServers.csv
@@ -408,98 +403,6 @@ Get a list of all RDP users logged on a specific Windows Server
       }
   }
 }
-function Show-Menu {
-  <# Function Documentation
-        .SYNOPSIS
-        Shows a menu with options
-
-        .DESCRIPTION
-Runs in loop constantly allowing user to run commands from number of options until the Q button is pressed and then script terminates.
-        .PARAMETER Title
-        Title of the menu
-        .INPUTS
-        N/A
-
-        .OUTPUTS
-        N/A
-
-        .EXAMPLE
-        Show-Menu "Cloud Maintenance Options"
-
-        .LINK
-        Online version: https://github.com/stefanoscloud
-
-    #>
-    param (
-        [string]$Title = 'Weekly Server Maintenance Script'
-    )
-    $ErrorActionPreference = 'Stop'
-    Clear-Host
-    Write-Host -ForegroundColor "DarkGreen" "================ $Title ================"
-    Write-Host -ForegroundColor "Red" "Please ensure that PSRemoting has been enabled on all target servers"
-    Write-Host ""
-
-    Write-Host "1: Press '1' for setting Citrix Windows maintenance mode on"
-    Write-Host "2: Press '2' for logging off all users from Citrix Windows server(s)"
-    Write-Host "3: Press '3' for applying application updates to Citrix Windows server(s)"
-    Write-Host "4: Press '4' for rebooting Citrix Windows server(s)"
-    Write-Host "5: Press '5' for cleaning up local profiles in Citrix Windows server(s)"
-    Write-Host "6: Press '6' for running chkdsk in Windows server(s)"
-    Write-Host "7: Press '7' for running sfc /scannow in Windows server(s)"
-    Write-Host "8: Press '8' for running DISM /Online /Cleanup-Image /ScanHealth in Windows server(s)"
-    Write-Host "9: Press '9' for checking Windows service status in Citrix Windows server(s)"
-    Write-Host "10: Press '10' for setting Citrix Windows maintenance mode off"
-    Write-Host "Q: Press 'Q' to quit this script."
-}
-
-function New-Menu {
-  <#Function documentation
-          .SYNOPSIS
-  An alternative way to show a Powershell menu
-          .DESCRIPTION
-  An alternative way to show a Powershell menu
-  
-          .PARAMETER Title
-  Title of the mernu       
-         .PARAMETER Question
-  Question with options which the user must act upon       
-          .INPUTS
-          User input for Yes, No
-  
-          .OUTPUTS
-          N/A
-  
-          .EXAMPLE
-  N/A
-          .LINK
-          Online version: https://github.com/stefanoscloud
-  
-      #>
-    [CmdletBinding()]
-    param(
-        [Parameter(Mandatory)]
-        [ValidateNotNullOrEmpty()]
-        [string]$Title,
-  
-        [Parameter(Mandatory)]
-        [ValidateNotNullOrEmpty()]
-        [string]$Question
-    )
-    
-    $Yes = [ChoiceDescription]::new('&Yes', 'Yes, confirm script execution')
-    $No = [ChoiceDescription]::new('&No', 'No, stop script execution')
-  
-    $options = [ChoiceDescription[]]($Yes, $No)
-  
-    $result = $host.ui.PromptForChoice($Title, $Question, $options, 0)
-  
-    switch ($result) {
-        0 { 'You confirmed script execution. Proceeding...' }
-        1 { 'You confirmed that script execution should be stopped. Goodbye!' ; Exit }
-    }
-  
-  
-  }
 function SetMaintenanceMode {
   <#Function documentation
         .SYNOPSIS
@@ -588,7 +491,8 @@ Try {
   #Run the script main menu in a loop
   do
  {
-     Show-Menu
+     Write-Host "1 Maintenance mode on, 2 Log off users, 3 Application updates, 4 Reboot, 5 Clean up profiles"
+     Write-Host "6 chkdsk, 7 sfc, 8 DISM, 9 Check services, 10 Maintenance mode off, Q Quit"
      $selection = Read-Host "Please select an option"
      switch ($selection)
      {
@@ -608,7 +512,7 @@ Try {
         Write-Log -Level INFO -Message "$ServerList"
         Write-Host -ForegroundColor "Yellow" "You have chosen to set maintenance mode ON for the following servers:"
         Write-Host -ForegroundColor "Yellow" "$ServerList"
-        New-Menu -Title 'Please confirm servers in the selected CSV file are valid before running this option' -Question 'Proceed with script execution?'
+        if ((Read-Host 'Please confirm servers in the selected CSV file are valid before running this option. Continue? (y/n)') -ne 'y') { Exit }
 
         Write-Log -Level INFO -Message "Setting Citrix maintenance mode to on/enabled..."
         Write-Host -ForegroundColor "Yellow" "Setting Citrix maintenance mode to on/enabled..."
@@ -636,7 +540,7 @@ Try {
         Write-Log -Level INFO -Message "$ServerList"
         Write-Host -ForegroundColor "Yellow" "You have chosen to logoff all RDP users from the following servers:"
         Write-Host -ForegroundColor "Yellow" "$ServerList"
-        New-Menu -Title 'Please confirm servers in the selected CSV file are valid before running this option' -Question 'Proceed with script execution?'
+        if ((Read-Host 'Please confirm servers in the selected CSV file are valid before running this option. Continue? (y/n)') -ne 'y') { Exit }
 
         Write-Log -Level INFO -Message "Getting active sessions per server"
         Write-Host -ForegroundColor "Yellow" "Getting active sessions per server"
@@ -671,7 +575,7 @@ Try {
         Write-Log -Level INFO -Message "$ServerList"
         Write-Host -ForegroundColor "Yellow" "This option assumes that PatchMyPC.exe resides in C:\Scripts folder of the target server. You have chosen to install application updates on the following servers:"
         Write-Host -ForegroundColor "Yellow" "$ServerList"
-        New-Menu -Title 'Please confirm servers in the selected CSV file are valid before running this option. Also ensure that all app windows are closed on target servers before running PatchMyPC' -Question 'Proceed with script execution?'
+        if ((Read-Host 'Please confirm servers in the selected CSV file are valid before running this option. Also ensure that all app windows are closed on target servers before running PatchMyPC. Continue? (y/n)') -ne 'y') { Exit }
 
         Write-Log -Level INFO -Message "Starting PatchMyPC application updates..."
         Write-Host -ForegroundColor "Yellow" "Starting PatchMyPC application updates..."
@@ -722,7 +626,7 @@ Try {
         Write-Log -Level INFO -Message "$ServerList"
         Write-Host -ForegroundColor "Yellow" "You have chosen to reboot the following servers:"
         Write-Host -ForegroundColor "Yellow" "$ServerList"
-        New-Menu -Title 'Please confirm servers in the selected CSV file are valid before running this option' -Question 'Proceed with script execution?'
+        if ((Read-Host 'Please confirm servers in the selected CSV file are valid before running this option. Continue? (y/n)') -ne 'y') { Exit }
 
         Write-Log -Level INFO -Message "Rebooting servers..."
         Write-Host -ForegroundColor "Yellow" "Rebooting servers..."
@@ -771,7 +675,7 @@ Try {
         Write-Log -Level INFO -Message "$ServerList"
         Write-Host -ForegroundColor "Yellow" "This option assumes that DelProf2.exe resides in C:\Scripts folder of the target server. You have chosen to cleanup local user profiles on the following servers:"
         Write-Host -ForegroundColor "Yellow" "$ServerList"
-        New-Menu -Title 'Please confirm servers in the selected CSV file are valid before running this option.' -Question 'Proceed with script execution?'
+        if ((Read-Host 'Please confirm servers in the selected CSV file are valid before running this option. Continue? (y/n)') -ne 'y') { Exit }
 
         Write-Log -Level INFO -Message "Starting local user profile clean up..."
         Write-Host -ForegroundColor "Yellow" "Starting local user profile clean up..."
@@ -823,7 +727,7 @@ Try {
               Write-Log -Level INFO -Message "$ServerList"
               Write-Host -ForegroundColor "Yellow" "You have chosen to run chkdsk on the following servers:"
               Write-Host -ForegroundColor "Yellow" "$ServerList"
-              New-Menu -Title 'Please confirm servers in the selected CSV file are valid before running this option.' -Question 'Proceed with script execution?'
+              if ((Read-Host 'Please confirm servers in the selected CSV file are valid before running this option. Continue? (y/n)') -ne 'y') { Exit }
       
               Write-Log -Level INFO -Message "Starting execution of chkdsk..."
               Write-Host -ForegroundColor "Yellow" "Starting execution of chkdsk..."
@@ -876,7 +780,7 @@ Try {
               Write-Log -Level INFO -Message "$ServerList"
               Write-Host -ForegroundColor "Yellow" "You have chosen to run sfc /scannow on the following servers:"
               Write-Host -ForegroundColor "Yellow" "$ServerList"
-              New-Menu -Title 'Please confirm servers in the selected CSV file are valid before running this option.' -Question 'Proceed with script execution?'
+              if ((Read-Host 'Please confirm servers in the selected CSV file are valid before running this option. Continue? (y/n)') -ne 'y') { Exit }
       
               Write-Log -Level INFO -Message "Starting execution of sfc /scannow..."
               Write-Host -ForegroundColor "Yellow" "Starting execution of sfc /scannow..."
@@ -930,7 +834,7 @@ Try {
               Write-Log -Level INFO -Message "$ServerList"
               Write-Host -ForegroundColor "Yellow" "You have chosen to run DISM /Online /Cleanup-Image /ScanHealth on the following servers:"
               Write-Host -ForegroundColor "Yellow" "$ServerList"
-              New-Menu -Title 'Please confirm servers in the selected CSV file are valid before running this option.' -Question 'Proceed with script execution?'
+              if ((Read-Host 'Please confirm servers in the selected CSV file are valid before running this option. Continue? (y/n)') -ne 'y') { Exit }
       
               Write-Log -Level INFO -Message "Starting execution of DISM /Online /Cleanup-Image /ScanHealth..."
               Write-Host -ForegroundColor "Yellow" "Starting execution of DISM /Online /Cleanup-Image /ScanHealth..."
@@ -983,7 +887,7 @@ Try {
         Write-Log -Level INFO -Message "$ServerList"
         Write-Host -ForegroundColor "Yellow" "You have chosen to start automatic Windows services for the following servers:"
         Write-Host -ForegroundColor "Yellow" "$ServerList"
-        New-Menu -Title 'Please confirm servers in the selected CSV file are valid before running this option' -Question 'Proceed with script execution?'
+        if ((Read-Host 'Please confirm servers in the selected CSV file are valid before running this option. Continue? (y/n)') -ne 'y') { Exit }
 
         Write-Log -Level INFO -Message "Checking status of Windows services..."
         Write-Host -ForegroundColor "Yellow" "Checking status of Windows services..."
@@ -1014,7 +918,7 @@ Try {
         Write-Log -Level INFO -Message "$ServerList"
         Write-Host -ForegroundColor "Yellow" "You have chosen to set maintenance mode OFF for the following servers:"
         Write-Host -ForegroundColor "Yellow" "$ServerList"
-        New-Menu -Title 'Please confirm servers from selected CSV file are valid before running this option' -Question 'Proceed with script execution?'
+        if ((Read-Host 'Please confirm servers from selected CSV file are valid before running this option. Continue? (y/n)') -ne 'y') { Exit }
 
         Write-Log -Level INFO -Message "Setting Citrix maintenance mode to off/disabled..."
         Write-Host -ForegroundColor "Yellow" "Setting Citrix maintenance mode to off/disabled..."
